@@ -26,7 +26,8 @@ module.exports = {
         semi: false,
       },
     ],
-    'no-useless-constructor': 'off',
+    'no-useless-constructor': off,
+    'no-new': off,
   },
   settings: {
     'import/parsers': {
