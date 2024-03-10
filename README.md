@@ -3,10 +3,13 @@
 ## Requisitos
 
 - [Node.js](https://nodejs.org) (LTS)
-- Utilizar as seguintes extensões no VSCode (opcional)
+- [Docker](https://www.docker.com/) (opcional)
+- [PostgreSQL](https://www.postgresql.org/) (opcional caso esteja utilizando Docker)
+- Caso utilize o [VSCode](https://code.visualstudio.com/) como IDE, adicionar as seguintes extensões
     - ESLint
-    - vscode-icons
-    - [Docker](@id:ms-azuretools.vscode-docker)
+    - Prisma
+    - vscode-icons (opcional)
+    - Docker (opcional)
 
 ## Configuração Inicial
 
@@ -43,6 +46,7 @@ Na raiz do projeto, crie um diretório `.vscode` e dentro deste diretório crie 
       "ms-azuretools.vscode-docker",
       "dbaeumer.vscode-eslint",
       "vscode-icons-team.vscode-icons",
+      "prisma.prisma",
     ]
 }
 ```
@@ -50,6 +54,14 @@ Na raiz do projeto, crie um diretório `.vscode` e dentro deste diretório crie 
 ### Dependências do projeto
 
 Após clonar o repositório ou criar uma nova branch, instale/atualize as dependências do projeto utilizando o comando `npm install` ou `npm i`
+
+### Base de dados com Docker
+
+Primeiramente execute o Docker em sua máquina local. Após, abra o terminal na raiz do projeto e execute o comando `docker-compose up -d`
+
+### Variáveis do projeto
+
+Copie o arquivo `.env.example` para o mesmo diretório e altere o nome da cópia para `.env`. Abra o arquivo `.env` e atualize as variáveis contidas dentro deste arquivo.
 
 ## Executando o projeto
 
