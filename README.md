@@ -5,7 +5,7 @@
 - [Node.js](https://nodejs.org) (LTS)
 - [Docker](https://www.docker.com/) (opcional)
 - [PostgreSQL](https://www.postgresql.org/) (opcional caso esteja utilizando Docker)
-- Caso utilize o [VSCode](https://code.visualstudio.com/) como IDE, adicionar as seguintes extensões
+- Caso utilize o [VSCode](https://code.visualstudio.com/) como IDE, adicionar as seguintes [extensões](#extensions)
     - ESLint
     - Prisma
     - vscode-icons (opcional)
@@ -28,22 +28,30 @@ Na raiz do projeto, crie um diretório `.vscode` e dentro deste diretório crie 
 // Arquivo settings.json
 
 {
-    "eslint.validate": [
-      "javascript",
-      "typescript",
-    ],
-    "editor.codeActionsOnSave": {
-      "source.fixAll.eslint": "explicit"
-    },
-    "editor.formatOnSave": true,
-    "[prisma]": {
-      "editor.defaultFormatter": "Prisma.prisma"
-    },
+  "eslint.validate": [
+    "javascript",
+    "typescript",
+  ],
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "always",
+    "source.organizeImports": "always"
+  },
+  "[prisma]": {
+    "editor.defaultFormatter": "Prisma.prisma"
+  },
 }
 ```
 
+<div id="extensions">
+
 ```
 // Arquivo extensions.json
+
+/*
+* Na aba Extensions do seu VSCode, digite @recommended
+* para instalar as extensões indicadas neste arquivo. 
+*/
 
 {
     "recommendations": [
@@ -54,6 +62,8 @@ Na raiz do projeto, crie um diretório `.vscode` e dentro deste diretório crie 
     ]
 }
 ```
+
+</div>
 
 ### Dependências do projeto
 
