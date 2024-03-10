@@ -33,8 +33,12 @@ Na raiz do projeto, crie um diretório `.vscode` e dentro deste diretório crie 
       "typescript",
     ],
     "editor.codeActionsOnSave": {
-      "source.fixAll.eslint": true,
-    },@id:ms-azuretools.vscode-docker
+      "source.fixAll.eslint": "explicit"
+    },
+    "editor.formatOnSave": true,
+    "[prisma]": {
+      "editor.defaultFormatter": "Prisma.prisma"
+    },
 }
 ```
 
@@ -57,7 +61,7 @@ Após clonar o repositório ou criar uma nova branch, instale/atualize as depend
 
 ### Base de dados com Docker
 
-Primeiramente execute o Docker em sua máquina local. Após, abra o terminal na raiz do projeto e execute o comando `docker-compose up -d`
+Primeiramente execute o Docker em sua máquina local. Após, crie um diretório na raiz do projeto com o nome `data` e em seguida abra um terminal na raiz do projeto e execute o comando `docker-compose up -d`
 
 ### Variáveis do projeto
 
@@ -66,3 +70,9 @@ Copie o arquivo `.env.example` para o mesmo diretório e altere o nome da cópia
 ## Executando o projeto
 
 Abra um terminal na raiz do projeto e execute o comando `npm run start:dev`
+
+## Migrações
+
+Para executar uma migração com o Prisma, utilize o comando `npx prisma migrate dev` e dê um nome para sua migração
+
+É possível acessar as entidades do banco de dados através do browser. Para isso, abra um terminal na raiz do projeto e execute o comando `npx prisma studio`
