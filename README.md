@@ -5,7 +5,7 @@
 - [Node.js](https://nodejs.org) (LTS)
 - [Docker](https://www.docker.com/) (opcional)
 - [PostgreSQL](https://www.postgresql.org/) (opcional caso esteja utilizando Docker)
-- Caso utilize o [VSCode](https://code.visualstudio.com/) como IDE, adicionar as seguintes [extensões](#extensions)
+- Caso utilize o [VSCode](https://code.visualstudio.com/) como IDE, adicionar as seguintes [extensões](#vscode)
     - ESLint
     - Prisma
     - vscode-icons (opcional)
@@ -43,8 +43,6 @@ Na raiz do projeto, crie um diretório `.vscode` e dentro deste diretório crie 
 }
 ```
 
-<div id="extensions">
-
 ```
 // Arquivo extensions.json
 
@@ -62,8 +60,6 @@ Na raiz do projeto, crie um diretório `.vscode` e dentro deste diretório crie 
     ]
 }
 ```
-
-</div>
 
 ### Dependências do projeto
 
