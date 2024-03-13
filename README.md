@@ -8,6 +8,7 @@
 - Caso utilize o [VSCode](https://code.visualstudio.com/) como IDE, adicionar as seguintes [extensões](#vscode)
     - ESLint
     - Prisma
+    - REST Client (opcional)
     - vscode-icons (opcional)
     - Docker (opcional)
 
@@ -34,8 +35,8 @@ Na raiz do projeto, crie um diretório `.vscode` e dentro deste diretório crie 
   ],
   "editor.formatOnSave": true,
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "always",
-    "source.organizeImports": "always"
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "explicit"
   },
   "[prisma]": {
     "editor.defaultFormatter": "Prisma.prisma"
@@ -52,12 +53,13 @@ Na raiz do projeto, crie um diretório `.vscode` e dentro deste diretório crie 
 */
 
 {
-    "recommendations": [
-      "ms-azuretools.vscode-docker",
-      "dbaeumer.vscode-eslint",
-      "vscode-icons-team.vscode-icons",
-      "prisma.prisma",
-    ]
+  "recommendations": [
+    "ms-azuretools.vscode-docker",
+    "dbaeumer.vscode-eslint",
+    "vscode-icons-team.vscode-icons",
+    "prisma.prisma",
+    "humao.rest-client",
+  ]
 }
 ```
 
