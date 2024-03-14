@@ -1,0 +1,7 @@
+@baseUrl = http://localhost:3333
+
+# @name app_health_check
+GET {{baseUrl}}/health
+Content-Type: application/json
+
+###
