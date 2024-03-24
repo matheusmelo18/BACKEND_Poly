@@ -6,6 +6,7 @@ module.exports = {
   extends: [
     'standard',
     'plugin:@typescript-eslint/recommended',
+    'prettier',
     'plugin:prettier/recommended',
   ],
   parser: '@typescript-eslint/parser',
@@ -24,10 +25,11 @@ module.exports = {
         trailingComma: 'all',
         arrowParens: 'always',
         semi: false,
+        endOfLine: 'auto',
       },
     ],
-    'no-useless-constructor': off,
-    'no-new': off,
+    'no-useless-constructor': 'off',
+    'no-new': 'off',
   },
   settings: {
     'import/parsers': {
