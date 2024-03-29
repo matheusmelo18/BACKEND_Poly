@@ -1,0 +1,15 @@
+// Arquivo extensions.json
+/*
+* Na aba Extensions do seu VSCode, digite @recommended
+* para instalar as extensões indicadas neste arquivo. 
+*/
+{
+  "recommendations": [
+    "ms-azuretools.vscode-docker",
+    "dbaeumer.vscode-eslint",
+    "vscode-icons-team.vscode-icons",
+    "prisma.prisma",
+    "editorconfig.editorconfig",
+    "humao.rest-client",
+  ]
+}

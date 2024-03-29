@@ -1,7 +1,42 @@
 @baseUrl = http://localhost:3333
+@authtoken = {{user_authentication.response.body.access_token}}
 
 # @name app_health_check
 GET {{baseUrl}}/health
 Content-Type: application/json
+
+###
+
+# @name create_account
+POST {{baseUrl}}/accounts
+Content-Type: application/json
+
+{
+   "name": "Rebeca Santos",
+   "email": "rebeca.santons@example.com",
+   "password": "12345",
+   "birthdate": "2003-05-28",
+   "role": "USER",
+   "education": "GRADUACAO",
+   "gender": "MULHER"
+}
+
+###
+
+# @name user_authentication
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+   "email": "rebeca.santons@example.com",
+   "password": "12345"
+}
+
+###
+
+# @name temp_route_test
+POST {{baseUrl}}/temp-route
+Content-Type: application/json
+Authorization: Bearer {{authtoken}}
 
 ###

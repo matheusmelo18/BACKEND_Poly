@@ -1,16 +1,24 @@
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
+import { AccountsModule } from './accounts/accounts.module'
+import { AuthModule } from './api/auth/auth.module'
+import { AuthController } from './api/controllers/auth.controller'
+import { TempRoute } from './api/controllers/temp-route.controller'
 import { AppController } from './app.controller'
 import { AppService } from './app.service'
 import { envSchema } from './env'
+import { PrismaService } from './persistence/prisma/prisma.service'
 
 @Module({
-  imports: [ConfigModule.forRoot({
-    validate: (env) => envSchema.parse(env),
-    isGlobal: true
-  }),
+  imports: [
+    ConfigModule.forRoot({
+      validate: (env) => envSchema.parse(env),
+      isGlobal: true,
+    }),
+    AuthModule,
+    AccountsModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [AppController, AuthController, TempRoute],
+  providers: [AppService, PrismaService],
 })
-export class AppModule { }
+export class AppModule {}
