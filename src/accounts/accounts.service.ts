@@ -1,5 +1,5 @@
 import { PrismaService } from '@/persistence/prisma/prisma.service'
-import { ConflictException, Injectable, Post } from '@nestjs/common'
+import { ConflictException, Injectable } from '@nestjs/common'
 import { hash } from 'bcryptjs'
 import { CreateAccountDtoSchema } from './dto/create-account.dto'
 
@@ -7,11 +7,10 @@ import { CreateAccountDtoSchema } from './dto/create-account.dto'
 export class AccountsService {
   constructor(private prisma: PrismaService) {}
 
-  @Post('/accounts')
   async create(body: CreateAccountDtoSchema) {
     const { name, email, password, birthdate, role, education, gender } = body
 
-    const userWithSameEmail = await this.prisma.user.findFirst({
+    const userWithSameEmail = await this.prisma.user.findUnique({
       where: {
         email,
       },
