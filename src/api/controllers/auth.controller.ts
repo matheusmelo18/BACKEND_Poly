@@ -35,13 +35,13 @@ export class AuthController {
     })
 
     if (!user) {
-      throw new UnauthorizedException('Invalid user credentials!')
+      throw new UnauthorizedException('Credenciais inválidas!')
     }
 
     const validatePassword = await compare(password, user.password)
 
     if (!validatePassword) {
-      throw new UnauthorizedException('Invalid user credentials!')
+      throw new UnauthorizedException('Credenciais inválidas!')
     }
 
     const accessToken = this.jwtService.sign({
