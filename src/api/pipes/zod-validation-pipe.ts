@@ -13,12 +13,12 @@ export class ZodValidationPipe {
       if (error instanceof ZodError) {
         throw new BadRequestException({
           errors: fromZodError(error),
-          message: 'Validation failed',
+          message: 'Falha na validação',
           statusCode: 400,
         })
       }
 
-      throw new BadRequestException('Validation failed')
+      throw new BadRequestException('Falha na validação')
     }
   }
 }
