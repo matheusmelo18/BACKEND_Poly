@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
+import { AccountsModule } from './accounts/accounts.module'
 import { AuthModule } from './api/auth/auth.module'
 import { AuthController } from './api/controllers/auth.controller'
-import { CreateAccountController } from './api/controllers/create-account.controller'
 import { TempRoute } from './api/controllers/temp-route.controller'
 import { AppController } from './app.controller'
 import { AppService } from './app.service'
@@ -16,13 +16,9 @@ import { PrismaService } from './persistence/prisma/prisma.service'
       isGlobal: true,
     }),
     AuthModule,
+    AccountsModule,
   ],
-  controllers: [
-    AppController,
-    CreateAccountController,
-    AuthController,
-    TempRoute,
-  ],
+  controllers: [AppController, AuthController, TempRoute],
   providers: [AppService, PrismaService],
 })
 export class AppModule {}
