@@ -48,6 +48,6 @@ export class AuthController {
       sub: user.id,
     })
 
-    return { access_token: accessToken }
+    return { access_token: accessToken, user_role: user.role }
   }
 }
