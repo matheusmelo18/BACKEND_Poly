@@ -32,7 +32,7 @@ model User {
   name      String
   email     String    @unique
   password  String
-  birthdate DateTime  @db.Date
+  birthdate DateTime? @db.Date
   role      Role      @default(USER)
   education Education
   gender    Gender
