@@ -4,17 +4,19 @@ export const CreateAccountDto = z.object({
   name: z.string(),
   email: z.string().email(),
   password: z.string(),
-  birthdate: z.string(),
+  birthdate: z.string().nullable(),
   role: z.enum(['USER', 'ADMIN']),
-  education: z.enum([
-    'FUNDAMENTAL',
-    'MEDIO',
-    'GRADUACAO',
-    'POSGRADUACAO',
-    'MESTRADO',
-    'DOUTORADO',
-  ]),
-  gender: z.enum(['HOMEM', 'MULHER', 'OUTRO']),
+  education: z
+    .enum([
+      'FUNDAMENTAL',
+      'MEDIO',
+      'GRADUACAO',
+      'POSGRADUACAO',
+      'MESTRADO',
+      'DOUTORADO',
+    ])
+    .nullable(),
+  gender: z.enum(['HOMEM', 'MULHER', 'OUTRO']).nullable(),
 })
 
 export type CreateAccountDtoSchema = z.infer<typeof CreateAccountDto>
