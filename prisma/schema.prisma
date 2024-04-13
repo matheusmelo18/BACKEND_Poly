@@ -28,14 +28,14 @@ enum Gender {
 }
 
 model User {
-  id        String    @id @default(uuid())
+  id        String     @id @default(uuid())
   name      String
-  email     String    @unique
+  email     String     @unique
   password  String
-  birthdate DateTime? @db.Date
-  role      Role      @default(USER)
-  education Education
-  gender    Gender
+  birthdate DateTime?  @db.Date
+  role      Role       @default(USER)
+  education Education?
+  gender    Gender?
 
   @@map("users")
 }
