@@ -22,7 +22,9 @@ export class AccountsService {
 
     const encryptedPassword = await hash(password, 8)
 
-    const birthdateToDateTime = new Date(birthdate).toISOString()
+    const birthdateToDateTime = birthdate
+      ? new Date(birthdate).toISOString()
+      : null
 
     await this.prisma.user.create({
       data: {
@@ -31,8 +33,8 @@ export class AccountsService {
         password: encryptedPassword,
         birthdate: birthdateToDateTime,
         role,
-        education,
-        gender,
+        education: !education ? null : education,
+        gender: !gender ? null : gender,
       },
     })
   }
