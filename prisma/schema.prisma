@@ -28,14 +28,68 @@ enum Gender {
 }
 
 model User {
-  id        String     @id @default(uuid())
-  name      String
-  email     String     @unique
-  password  String
-  birthdate DateTime?  @db.Date
-  role      Role       @default(USER)
-  education Education?
-  gender    Gender?
+  id         String      @id @default(uuid())
+  name       String
+  email      String      @unique
+  password   String
+  birthdate  DateTime?   @db.Date
+  role       Role        @default(USER)
+  education  Education?
+  gender     Gender?
+  testResult TestResult?
 
   @@map("users")
+}
+
+model Test {
+  id          String      @id @default(uuid())
+  description String
+  score_total Int
+  question    Question[]
+  test_result TestResult?
+
+  @@map("tests")
+}
+
+model Question {
+  id      String @id @default(uuid())
+  test    Test   @relation(fields: [id_test], references: [id])
+  id_test String
+
+  @@map("questions")
+}
+
+model TestResult {
+  id            String           @id @default(uuid())
+  user          User             @relation(fields: [id_user], references: [id])
+  id_user       String           @unique
+  test          Test             @relation(fields: [id_test], references: [id])
+  id_test       String           @unique
+  intel_type    IntelligenceType @relation(fields: [id_intel_type], references: [id])
+  id_intel_type String
+  descricao     String
+  course        Course           @relation(fields: [id_course], references: [id])
+  id_course     String
+
+  @@map("testResults")
+}
+
+model IntelligenceType {
+  id          String       @id @default(uuid())
+  descricao   String
+  name        String
+  course      Course[]
+  test_result TestResult[]
+
+  @@map("intelligenceTypes")
+}
+
+model Course {
+  id            String           @id @default(uuid())
+  name          String
+  intel_type    IntelligenceType @relation(fields: [id_intel_type], references: [id])
+  id_intel_type String
+  test_result   TestResult[]
+
+  @@map("courses")
 }
