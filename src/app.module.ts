@@ -11,6 +11,7 @@ import { AppService } from './app.service'
 import { envSchema } from './env'
 import { PrismaService } from './persistence/prisma/prisma.service'
 import { VocationaltestModule } from './vocational-test/vocational-test.module'
+import { TestResultModule } from './test-result/test-result.module';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { VocationaltestModule } from './vocational-test/vocational-test.module'
     AuthModule,
     AccountsModule,
     VocationaltestModule,
+    TestResultModule,
   ],
   controllers: [
     AppController,
