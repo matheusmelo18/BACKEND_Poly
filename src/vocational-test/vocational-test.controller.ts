@@ -1,6 +1,6 @@
 import { Body, Controller, Post } from '@nestjs/common'
+import { CreateTestDtoSchema } from './dto/create-vocational-test.dto'
 import { VocationalTestService } from './vocational-test.service'
-import { CreateTestDto, CreateTestDtoSchema } from './dto/create-vocational-test.dto'
 
 @Controller('/vocational-test')
 export class VocationalTestController {

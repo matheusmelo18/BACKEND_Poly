@@ -10,8 +10,8 @@ import { AppController } from './app.controller'
 import { AppService } from './app.service'
 import { envSchema } from './env'
 import { PrismaService } from './persistence/prisma/prisma.service'
+import { TestResultModule } from './test-result/test-result.module'
 import { VocationaltestModule } from './vocational-test/vocational-test.module'
-import { TestResultModule } from './test-result/test-result.module';
 
 @Module({
   imports: [
