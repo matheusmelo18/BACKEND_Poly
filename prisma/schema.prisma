@@ -52,9 +52,11 @@ model Test {
 }
 
 model Question {
-  id      String @id @default(uuid())
-  test    Test   @relation(fields: [id_test], references: [id])
-  id_test String
+  id             Int    @id @default(autoincrement())
+  test           Test   @relation(fields: [id_test], references: [id])
+  id_test        String
+  description    String
+  score_pergunta Int
 
   @@map("questions")
 }
@@ -71,7 +73,7 @@ model TestResult {
   course        Course           @relation(fields: [id_course], references: [id])
   id_course     String
 
-  @@map("testResults")
+  @@map("test_results")
 }
 
 model IntelligenceType {
@@ -81,7 +83,7 @@ model IntelligenceType {
   course      Course[]
   test_result TestResult[]
 
-  @@map("intelligenceTypes")
+  @@map("intelligence_types")
 }
 
 model Course {
