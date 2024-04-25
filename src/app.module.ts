@@ -11,6 +11,10 @@ import { AppService } from './app.service'
 import { envSchema } from './env'
 import { PrismaService } from './persistence/prisma/prisma.service'
 import { RotaTesteModule } from './rota-teste/rota-teste.module';
+import { RotaQuestionModule } from './rota-question/rota-question.module';
+import { RotaTestResultModule } from './rota-test-result/rota-test-result.module';
+import { RotaIntelligenceTypeModule } from './rota-intelligence-type/rota-intelligence-type.module';
+import { RotaCourseModule } from './rota-course/rota-course.module';
 
 @Module({
   imports: [
@@ -21,6 +25,10 @@ import { RotaTesteModule } from './rota-teste/rota-teste.module';
     AuthModule,
     AccountsModule,
     RotaTesteModule,
+    RotaQuestionModule,
+    RotaTestResultModule,
+    RotaIntelligenceTypeModule,
+    RotaCourseModule,
   ],
   controllers: [
     AppController,

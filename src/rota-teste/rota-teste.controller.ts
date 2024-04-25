@@ -1,10 +1,10 @@
 import {
   Body,
   Controller,
-  Delete,
-  Get,
-  Param,
-  Patch,
+  // Delete,
+  // Get,
+  // Param,
+  // Patch,
   Post,
 } from '@nestjs/common'
 import { RotaTesteService } from './rota-teste.service'
@@ -18,23 +18,23 @@ export class RotaTesteController {
     return this.rotaTesteService.create(createRota)
   }
 
-  @Get()
-  findAll() {
-    return this.rotaTesteService.findAll()
-  }
+  // @Get()
+  // findAll() {
+  //   return this.rotaTesteService.findAll()
+  // }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.rotaTesteService.findOne(+id)
-  }
+  // @Get(':id')
+  // findOne(@Param('id') id: string) {
+  //   return this.rotaTesteService.findOne(+id)
+  // }
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateRota) {
-    return this.rotaTesteService.update(+id, updateRota)
-  }
+  // @Patch(':id')
+  // update(@Param('id') id: string, @Body() updateRota) {
+  //   return this.rotaTesteService.update(+id, updateRota)
+  // }
 
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.rotaTesteService.remove(+id)
-  }
+  // @Delete(':id')
+  // remove(@Param('id') id: string) {
+  //   return this.rotaTesteService.remove(+id)
+  // }
 }
