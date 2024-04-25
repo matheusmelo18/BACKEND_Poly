@@ -10,6 +10,7 @@ import { AppController } from './app.controller'
 import { AppService } from './app.service'
 import { envSchema } from './env'
 import { PrismaService } from './persistence/prisma/prisma.service'
+import { RotaTesteModule } from './rota-teste/rota-teste.module';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { PrismaService } from './persistence/prisma/prisma.service'
     }),
     AuthModule,
     AccountsModule,
+    RotaTesteModule,
   ],
   controllers: [
     AppController,

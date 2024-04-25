@@ -39,3 +39,10 @@ model User {
 
   @@map("users")
 }
+
+model Test {
+  id          String @id @default(uuid())
+  question    String
+  description String
+  scoreTotal  Int
+}
