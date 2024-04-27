@@ -9,12 +9,8 @@ import { UserRoleRoute } from './api/controllers/user-role-route.controller'
 import { AppController } from './app.controller'
 import { AppService } from './app.service'
 import { envSchema } from './env'
+import { IntelligenceTypesModule } from './intelligence-types/intelligence-types.module'
 import { PrismaService } from './persistence/prisma/prisma.service'
-import { RotaCourseModule } from './rota-course/rota-course.module'
-import { RotaIntelligenceTypeModule } from './rota-intelligence-type/rota-intelligence-type.module'
-import { RotaQuestionModule } from './rota-question/rota-question.module'
-import { RotaTestResultModule } from './rota-test-result/rota-test-result.module'
-import { RotaTesteModule } from './rota-teste/rota-teste.module'
 import { TestResultModule } from './test-result/test-result.module'
 import { VocationaltestModule } from './vocational-test/vocational-test.module'
 
@@ -28,11 +24,7 @@ import { VocationaltestModule } from './vocational-test/vocational-test.module'
     AccountsModule,
     VocationaltestModule,
     TestResultModule,
-    RotaTesteModule,
-    RotaQuestionModule,
-    RotaTestResultModule,
-    RotaIntelligenceTypeModule,
-    RotaCourseModule,
+    IntelligenceTypesModule,
   ],
   controllers: [
     AppController,
