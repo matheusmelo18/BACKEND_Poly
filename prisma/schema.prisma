@@ -28,14 +28,74 @@ enum Gender {
 }
 
 model User {
-  id        String     @id @default(uuid())
-  name      String
-  email     String     @unique
-  password  String
-  birthdate DateTime?  @db.Date
-  role      Role       @default(USER)
-  education Education?
-  gender    Gender?
+  id         String       @id @default(uuid())
+  name       String
+  email      String       @unique
+  password   String
+  birthdate  DateTime?    @db.Date
+  role       Role         @default(USER)
+  education  Education?
+  gender     Gender?
+  testResult TestResult[]
 
   @@map("users")
+}
+
+model TestResult {
+  id             String           @id @default(uuid())
+  user           User             @relation(fields: [id_user], references: [id])
+  id_user        String
+  intell_type    IntelligenceType @relation(fields: [intell_type_id], references: [id])
+  intell_type_id String
+  created_at     DateTime         @default(now())
+
+  @@map("test_results")
+}
+
+model Question {
+  id             Int               @id @default(autoincrement())
+  question_text  String
+  score_value    Int
+  Intell_type    IntelligenceType? @relation(fields: [intell_type_id], references: [id])
+  intell_type_id String?
+  created_at     DateTime          @default(now())
+  updated_at     DateTime          @default(now())
+
+  @@map("questions")
+}
+
+model IntelligenceType {
+  id                     String                   @id @default(uuid())
+  description            String
+  name                   String
+  test_result            TestResult[]
+  question               Question[]
+  courses                Course[]
+  created_at             DateTime                 @default(now())
+  updated_at             DateTime                 @default(now())
+  CourseIntelligenceType CourseIntelligenceType[]
+
+  @@map("intelligence_types")
+}
+
+model Course {
+  id                     String                   @id @default(uuid())
+  name                   String
+  intell_type            IntelligenceType[]
+  created_at             DateTime                 @default(now())
+  updated_at             DateTime                 @default(now())
+  CourseIntelligenceType CourseIntelligenceType[]
+
+  @@map("courses")
+}
+
+model CourseIntelligenceType {
+  course         Course           @relation(fields: [course_id], references: [id])
+  course_id      String
+  intell_type    IntelligenceType @relation(fields: [intell_type_id], references: [id])
+  intell_type_id String
+  created_at     DateTime         @default(now())
+  updated_at     DateTime         @default(now())
+
+  @@id([course_id, intell_type_id])
 }
