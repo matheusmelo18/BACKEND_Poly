@@ -65,3 +65,13 @@ Content-Type: application/json
 }
 
 ###
+
+# @name create_course
+POST {{baseUrl}}/courses
+Content-Type: application/json
+
+{
+   "name": "Engenharia de Software",
+}
+
+###
