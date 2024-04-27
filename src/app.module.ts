@@ -8,13 +8,9 @@ import { TokenRoute } from './api/controllers/token-route.controller'
 import { UserRoleRoute } from './api/controllers/user-role-route.controller'
 import { AppController } from './app.controller'
 import { AppService } from './app.service'
+import { CoursesModule } from './courses/courses.module'
 import { envSchema } from './env'
 import { PrismaService } from './persistence/prisma/prisma.service'
-import { RotaTesteModule } from './rota-teste/rota-teste.module';
-import { RotaQuestionModule } from './rota-question/rota-question.module';
-import { RotaTestResultModule } from './rota-test-result/rota-test-result.module';
-import { RotaIntelligenceTypeModule } from './rota-intelligence-type/rota-intelligence-type.module';
-import { RotaCourseModule } from './rota-course/rota-course.module';
 
 @Module({
   imports: [
@@ -24,11 +20,7 @@ import { RotaCourseModule } from './rota-course/rota-course.module';
     }),
     AuthModule,
     AccountsModule,
-    RotaTesteModule,
-    RotaQuestionModule,
-    RotaTestResultModule,
-    RotaIntelligenceTypeModule,
-    RotaCourseModule,
+    CoursesModule,
   ],
   controllers: [
     AppController,
