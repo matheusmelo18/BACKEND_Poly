@@ -65,37 +65,24 @@ model Question {
 }
 
 model IntelligenceType {
-  id                     String                   @id @default(uuid())
-  description            String
-  name                   String
-  test_result            TestResult[]
-  question               Question[]
-  courses                Course[]
-  created_at             DateTime                 @default(now())
-  updated_at             DateTime                 @default(now())
-  CourseIntelligenceType CourseIntelligenceType[]
+  id          String       @id @default(uuid())
+  description String
+  name        String
+  test_result TestResult[]
+  question    Question[]
+  course      Course[]
+  created_at  DateTime     @default(now())
+  updated_at  DateTime     @default(now())
 
   @@map("intelligence_types")
 }
 
 model Course {
-  id                     String                   @id @default(uuid())
-  name                   String
-  intell_type            IntelligenceType[]
-  created_at             DateTime                 @default(now())
-  updated_at             DateTime                 @default(now())
-  CourseIntelligenceType CourseIntelligenceType[]
+  id          String             @id @default(uuid())
+  name        String
+  intell_type IntelligenceType[]
+  created_at  DateTime           @default(now())
+  updated_at  DateTime           @default(now())
 
   @@map("courses")
-}
-
-model CourseIntelligenceType {
-  course         Course           @relation(fields: [course_id], references: [id])
-  course_id      String
-  intell_type    IntelligenceType @relation(fields: [intell_type_id], references: [id])
-  intell_type_id String
-  created_at     DateTime         @default(now())
-  updated_at     DateTime         @default(now())
-
-  @@id([course_id, intell_type_id])
 }
