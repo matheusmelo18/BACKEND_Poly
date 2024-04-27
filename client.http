@@ -54,3 +54,14 @@ Content-Type: application/json
 Authorization: Bearer {{authtoken}}
 
 ###
+
+# @name create_intelligence_type
+POST {{baseUrl}}/intelligence-types
+Content-Type: application/json
+
+{
+   "description": "inclui os cursos com relação a humanas",
+   "name": "Humanas"
+}
+
+###
