@@ -1,6 +1,6 @@
 import { Controller, Post, UseGuards } from '@nestjs/common'
 import { AuthGuard } from '@nestjs/passport'
-import { TokenPayload } from '../api/auth/jwt.strategy'
+import { TokenPayload } from '../auth/jwt.strategy'
 import { CurrentUser } from '../commons/decorators/current-user-decorator'
 
 @Controller('/token-route')
