@@ -4,7 +4,7 @@ import { CreateAccountDtoSchema } from './dto/create-account.dto'
 
 @Controller('/accounts')
 export class AccountsController {
-  constructor(private accountsService: AccountsService) {}
+  constructor(private readonly accountsService: AccountsService) {}
 
   @Post()
   async handle(@Body() createAccountDto: CreateAccountDtoSchema) {

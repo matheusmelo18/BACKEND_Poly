@@ -8,9 +8,11 @@ import { TokenRoute } from './api/controllers/token-route.controller'
 import { UserRoleRoute } from './api/controllers/user-role-route.controller'
 import { AppController } from './app.controller'
 import { AppService } from './app.service'
+import { CoursesModule } from './courses/courses.module'
 import { envSchema } from './env'
 import { IntelligenceTypesModule } from './intelligence-types/intelligence-types.module'
 import { PrismaService } from './persistence/prisma/prisma.service'
+import { QuestionsModule } from './questions/questions.module'
 
 @Module({
   imports: [
@@ -21,6 +23,8 @@ import { PrismaService } from './persistence/prisma/prisma.service'
     AuthModule,
     AccountsModule,
     IntelligenceTypesModule,
+    QuestionsModule,
+    CoursesModule,
   ],
   controllers: [
     AppController,

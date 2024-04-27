@@ -1,26 +1,19 @@
-import { Injectable } from '@nestjs/common';
-import { CreateCourseDto } from './dto/create-course.dto';
-import { UpdateCourseDto } from './dto/update-course.dto';
+import { PrismaService } from '@/persistence/prisma/prisma.service'
+import { Injectable } from '@nestjs/common'
+import { CreateCourseDtoSchema } from './dto/create-course.dto'
 
 @Injectable()
 export class CoursesService {
-  create(createCourseDto: CreateCourseDto) {
-    return 'This action adds a new course';
-  }
+  constructor(private prisma: PrismaService) {}
 
-  findAll() {
-    return `This action returns all courses`;
-  }
+  async create(body: CreateCourseDtoSchema) {
+    const { name } = body
 
-  findOne(id: number) {
-    return `This action returns a #${id} course`;
-  }
-
-  update(id: number, updateCourseDto: UpdateCourseDto) {
-    return `This action updates a #${id} course`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} course`;
+    await this.prisma.course.create({
+      data: {
+        name,
+        intell_type: {},
+      },
+    })
   }
 }
