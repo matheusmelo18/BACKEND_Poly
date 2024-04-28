@@ -60,8 +60,78 @@ POST {{baseUrl}}/intelligence-types
 Content-Type: application/json
 
 {
-   "description": "inclui os cursos com relação a humanas",
-   "name": "Humanas"
+   "description": "A inteligência linguística está associada à capacidade de linguagem, fala, escrita e expressão de uma pessoa",
+   "name": "Linguística"
+}
+
+###
+
+# @name create_intelligence_type_with_course
+POST {{baseUrl}}/intelligence-types
+Content-Type: application/json
+
+{
+   "description": "Refere-se à capacidade de um indivíduo de lidar com raciocínio lógico e operações envolvendo números",
+   "name": "Lógico-matemática",
+   "courses": [{
+    "name": "Física"
+   }]
+}
+
+###
+
+# @name create_course
+POST {{baseUrl}}/courses
+Content-Type: application/json
+
+{
+   "name": "Física"
+}
+
+###
+
+# @name create_course_with_intelligence_type
+POST {{baseUrl}}/courses
+Content-Type: application/json
+
+{
+   "name": "Literatura",
+   "intelligences": [{
+    "name": "Linguística"
+   }]
+}
+
+###
+
+# @name create_question_with_intelligence_type
+POST {{baseUrl}}/questions
+Content-Type: application/json
+
+{
+   "question_number": 12,
+   "question_text": "Quanto é 2+2?",
+   "score_value": 5,
+   "intelligence_name": "Lógico-matemática"
+}
+
+###
+
+# @name fetch_questions_with_pagination
+GET {{baseUrl}}/questions?page=3&pageSize=3
+Content-Type: application/json
+
+###
+
+# @name create_test_result
+POST {{baseUrl}}/test-results
+Content-Type: application/json
+Authorization: Bearer {{authtoken}}
+
+{
+   "answer_values": [{
+   "question_number": 10,
+   "question_value": 5
+   }]
 }
 
 ###

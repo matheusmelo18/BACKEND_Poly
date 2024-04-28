@@ -1,28 +1,52 @@
 import { PrismaService } from '@/persistence/prisma/prisma.service'
-import { ConflictException, Injectable } from '@nestjs/common'
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common'
 import { CreateIntelligenceTypeDtoSchema } from './dto/create-intelligence-type.dto'
 
 @Injectable()
 export class IntelligenceTypesService {
   constructor(private prisma: PrismaService) {}
 
-  normalize(name: string): string {
+  normalize_name(name) {
     return name
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/ç/g, 'c')
-      .replace(/[^a-zA-Z0-9 _-]/g, '')
-      .replace(/ /g, '-')
-      .toUpperCase()
-  }
-
-  nameValid(name: string): boolean {
-    const regex = /^[a-zA-Z]+$/
-    return regex.test(this.normalize(name))
+      .normalize('NFD') // Normalize to decompose diacritics
+      .replace(/[\u0300-\u036f]/g, '') // Remove diacritics
+      .replace(/[^a-zA-Z0-9 _-]/g, '') // Remove some special characters
+      .replace(/ /g, '-') // Replace spaces with hyphens
+      .toUpperCase() // Convert to uppercase
   }
 
   async create(body: CreateIntelligenceTypeDtoSchema) {
-    const { description, name } = body
+    const { description, name, courses } = body
+
+    const existingIntelligenceType =
+      await this.prisma.intelligenceType.findFirst({
+        where: {
+          name,
+        },
+      })
+
+    if (existingIntelligenceType) {
+      throw new ConflictException('Tipo de Inteligência já cadastrado!')
+    }
+
+    const courseNames =
+      courses?.map((course) => this.normalize_name(course.name)) ?? []
+
+    const existingCourses = await this.prisma.course.findMany({
+      where: {
+        name: {
+          in: courseNames,
+        },
+      },
+    })
+
+    if (existingCourses.length !== courseNames.length) {
+      throw new NotFoundException('Um ou mais tipos de curso não existem')
+    }
 
     class InvalidNameException extends ConflictException {
       constructor() {
@@ -51,8 +75,12 @@ export class IntelligenceTypesService {
     await this.prisma.intelligenceType.create({
       data: {
         description,
-        name: normalizedName,
-        course: {},
+        name: this.normalize_name(name),
+        course: {
+          connect: existingCourses.map((course) => ({
+            id: course.id,
+          })),
+        },
       },
     })
   }

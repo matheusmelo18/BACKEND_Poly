@@ -43,6 +43,7 @@ model User {
 
 model TestResult {
   id             String           @id @default(uuid())
+  total_score    Int
   user           User             @relation(fields: [id_user], references: [id])
   id_user        String
   intell_type    IntelligenceType @relation(fields: [intell_type_id], references: [id])
@@ -53,13 +54,14 @@ model TestResult {
 }
 
 model Question {
-  id             Int               @id @default(autoincrement())
-  question_text  String
-  score_value    Int
-  Intell_type    IntelligenceType? @relation(fields: [intell_type_id], references: [id])
-  intell_type_id String?
-  created_at     DateTime          @default(now())
-  updated_at     DateTime          @default(now())
+  id              String            @id @default(uuid())
+  question_number Int               @unique
+  question_text   String
+  score_value     Int
+  Intell_type     IntelligenceType? @relation(fields: [intell_type_id], references: [id])
+  intell_type_id  String?
+  created_at      DateTime          @default(now())
+  updated_at      DateTime          @default(now())
 
   @@map("questions")
 }
