@@ -6,25 +6,23 @@ import { CreateIntelligenceTypeDtoSchema } from './dto/create-intelligence-type.
 export class IntelligenceTypesService {
   constructor(private prisma: PrismaService) {}
 
+  normalize(name: string): string {
+    return name
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/ç/g, 'c')
+      .replace(/[^a-zA-Z0-9 _-]/g, '')
+      .replace(/ /g, '-')
+      .toUpperCase()
+  }
+
+  nameValid(name: string): boolean {
+    const regex = /^[a-zA-Z]+$/
+    return regex.test(this.normalize(name))
+  }
+
   async create(body: CreateIntelligenceTypeDtoSchema) {
     const { description, name } = body
-
-    if (description.length > 200) {
-      throw new Error('A descrição não pode ter mais de 200 caracteres')
-    }
-
-    function normalize(name: string): string {
-      return name
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/ç/g, 'c')
-        .toUpperCase()
-    }
-
-    function nameValid(name: string): boolean {
-      const regex = /^[a-zA-Z]+$/
-      return regex.test(normalize(name))
-    }
 
     class InvalidNameException extends ConflictException {
       constructor() {
@@ -32,13 +30,13 @@ export class IntelligenceTypesService {
       }
     }
 
-    if (nameValid(name) === false) {
+    const normalizedName = this.normalize(name)
+
+    if (this.nameValid(normalizedName) === false) {
       throw new InvalidNameException()
     }
 
-    const normalizedName = normalize(name)
-
-    const sameIntelligenceType = await this.prisma.intelligenceType.findUnique({
+    const sameIntelligenceType = await this.prisma.intelligenceType.findFirst({
       where: { name: normalizedName },
     })
 
@@ -46,10 +44,14 @@ export class IntelligenceTypesService {
       throw new ConflictException('Área do conhecimento já cadastrada!')
     }
 
+    if (description.length > 200) {
+      throw new Error('A descrição não pode ter mais de 200 caracteres')
+    }
+
     await this.prisma.intelligenceType.create({
       data: {
         description,
-        name,
+        name: normalizedName,
         course: {},
       },
     })

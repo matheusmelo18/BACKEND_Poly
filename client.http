@@ -74,4 +74,48 @@ Content-Type: application/json
    "name": "Engenharia de Software",
 }
 
+<<<<<<< Updated upstream
 ###
+=======
+###
+
+# @name create_course_with_intelligence_type
+POST {{baseUrl}}/courses
+Content-Type: application/json
+
+{
+   "name": "Literatura",
+   "intelligences": [{
+    "name": "Linguística"
+   }]
+}
+
+###
+
+# @name create_question_with_intelligence_type
+POST {{baseUrl}}/questions
+Content-Type: application/json
+
+{
+   "question_number": 12,
+   "question_text": "Quanto é 2+2?",
+   "score_value": 5,
+   "intelligence_name": "Lógico-matemática"
+}
+
+###
+
+# @name create_course
+POST {{baseUrl}}/courses
+Content-Type: application/json
+
+{
+   "name": "Engenharia de Software",
+}
+
+###
+
+# @name fetch_questions_with_pagination
+GET {{baseUrl}}/questions?page=3&pageSize=3
+Content-Type: application/json
+>>>>>>> Stashed changes

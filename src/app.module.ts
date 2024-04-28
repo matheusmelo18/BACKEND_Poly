@@ -11,8 +11,11 @@ import { AppService } from './app.service'
 import { envSchema } from './env'
 import { IntelligenceTypesModule } from './intelligence-types/intelligence-types.module'
 import { PrismaService } from './persistence/prisma/prisma.service'
+<<<<<<< Updated upstream
 import { TestResultModule } from './test-result/test-result.module'
 import { VocationaltestModule } from './vocational-test/vocational-test.module'
+=======
+>>>>>>> Stashed changes
 
 @Module({
   imports: [
