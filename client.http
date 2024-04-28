@@ -60,8 +60,8 @@ POST {{baseUrl}}/intelligence-types
 Content-Type: application/json
 
 {
-   "description": "inclui os cursos com relação a humanas",
-   "name": "Humanas"
+   "description": "A inteligência linguística está associada à capacidade de linguagem, fala, escrita e expressão de uma pessoa",
+   "name": "Linguística"
 }
 
 ###
@@ -71,8 +71,11 @@ POST {{baseUrl}}/intelligence-types
 Content-Type: application/json
 
 {
-   "description": "inclui os cursos com relação a humanas",
+   "description": "Refere-se à capacidade de um indivíduo de lidar com raciocínio lógico e operações envolvendo números",
    "name": "Lógico-matemática",
+   "courses": [{
+    "name": "Física"
+   }]
 }
 
 ###
@@ -82,7 +85,7 @@ POST {{baseUrl}}/courses
 Content-Type: application/json
 
 {
-   "name": "Engenharia Mecânica"
+   "name": "Física"
 }
 
 ###
@@ -92,13 +95,9 @@ POST {{baseUrl}}/courses
 Content-Type: application/json
 
 {
-   "name": "Engenharia Mecânica",
+   "name": "Literatura",
    "intelligences": [{
-    "description": "NA",
-    "name": "NA"
-   }, {
-    "description": "NA4",
-    "name": "NA4"
+    "name": "Linguística"
    }]
 }
 

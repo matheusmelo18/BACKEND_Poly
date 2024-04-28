@@ -6,7 +6,6 @@ export const CreateCourseDto = z.object({
     .array(
       z.object({
         name: z.string(),
-        description: z.string(),
       }),
     )
     .optional(),

@@ -1,5 +1,9 @@
 import { PrismaService } from '@/persistence/prisma/prisma.service'
-import { Injectable, NotFoundException } from '@nestjs/common'
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common'
 import { CreateCourseDtoSchema } from './dto/create-course.dto'
 
 @Injectable()
@@ -10,7 +14,7 @@ export class CoursesService {
     return name
       .normalize('NFD') // Normalize to decompose diacritics
       .replace(/[\u0300-\u036f]/g, '') // Remove diacritics
-      .replace(/[^a-zA-Z0-9 ]/g, '') // Remove special characters
+      .replace(/[^a-zA-Z0-9 _-]/g, '') // Remove some special characters
       .replace(/ /g, '-') // Replace spaces with hyphens
       .toUpperCase() // Convert to uppercase
   }
@@ -18,12 +22,22 @@ export class CoursesService {
   async create(body: CreateCourseDtoSchema) {
     const { name, intelligences } = body
 
+    const existingCourse = await this.prisma.course.findFirst({
+      where: {
+        name,
+      },
+    })
+
+    if (existingCourse) {
+      throw new ConflictException('Curso já cadastrado!')
+    }
+
     const intelligenceNames =
       intelligences?.map((intelligence) =>
         this.normalize_name(intelligence.name),
       ) ?? []
 
-    const checkIntelligences = await this.prisma.intelligenceType.findMany({
+    const existingIntelligences = await this.prisma.intelligenceType.findMany({
       where: {
         name: {
           in: intelligenceNames,
@@ -31,7 +45,7 @@ export class CoursesService {
       },
     })
 
-    if (checkIntelligences.length !== intelligenceNames.length) {
+    if (existingIntelligences.length !== intelligenceNames.length) {
       throw new NotFoundException(
         'Um ou mais tipos de inteligência não existem',
       )
@@ -41,11 +55,9 @@ export class CoursesService {
       data: {
         name: this.normalize_name(name),
         intell_type: {
-          create:
-            intelligences?.map((intelligence) => ({
-              name: intelligence.name.toUpperCase(),
-              description: intelligence.description,
-            })) ?? [],
+          connect: existingIntelligences.map((intell) => ({
+            id: intell.id,
+          })),
         },
       },
     })
