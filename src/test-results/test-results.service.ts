@@ -11,8 +11,6 @@ export class TestResultsService {
   async create(user: TokenPayload, body: CreateTestResultDtoSchema) {
     const { answer_values } = body
 
-    console.log(user)
-
     const existingUser = await this.prisma.user.findUnique({
       where: {
         id: user.sub,
