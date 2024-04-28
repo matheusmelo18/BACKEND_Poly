@@ -9,6 +9,10 @@ export class IntelligenceTypesService {
   async create(body: CreateIntelligenceTypeDtoSchema) {
     const { description, name } = body
 
+    if (description.length > 200) {
+      throw new Error('A descrição não pode ter mais de 200 caracteres')
+    }
+
     function normalize(name: string): string {
       return name
         .normalize('NFD')
@@ -41,8 +45,6 @@ export class IntelligenceTypesService {
     if (sameIntelligenceType) {
       throw new ConflictException('Área do conhecimento já cadastrada!')
     }
-
-    // não permitir que a descrição possua mais de 200 caracteres
 
     await this.prisma.intelligenceType.create({
       data: {
