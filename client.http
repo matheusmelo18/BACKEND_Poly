@@ -65,3 +65,41 @@ Content-Type: application/json
 }
 
 ###
+
+# @name create_intelligence_type_with_course
+POST {{baseUrl}}/intelligence-types
+Content-Type: application/json
+
+{
+   "description": "inclui os cursos com relação a humanas",
+   "name": "Lógico-matemática",
+}
+
+###
+
+# @name create_course
+POST {{baseUrl}}/courses
+Content-Type: application/json
+
+{
+   "name": "Engenharia Mecânica"
+}
+
+###
+
+# @name create_course_with_intelligence_type
+POST {{baseUrl}}/courses
+Content-Type: application/json
+
+{
+   "name": "Engenharia Mecânica",
+   "intelligences": [{
+    "description": "NA",
+    "name": "NA"
+   }, {
+    "description": "NA4",
+    "name": "NA4"
+   }]
+}
+
+###
