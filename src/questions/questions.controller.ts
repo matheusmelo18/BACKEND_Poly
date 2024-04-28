@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from '@nestjs/common'
+import { Body, Controller, Get, Post, Query } from '@nestjs/common'
 import { CreateQuestionDtoSchema } from './dto/create-question.dto'
 import { QuestionsService } from './questions.service'
 
@@ -9,5 +9,13 @@ export class QuestionsController {
   @Post()
   create(@Body() createQuestionDto: CreateQuestionDtoSchema) {
     return this.questionsService.create(createQuestionDto)
+  }
+
+  @Get()
+  getQuestions(
+    @Query('page') page: number = 1,
+    @Query('pageSize') pageSize: number = 5,
+  ) {
+    return this.questionsService.getQuestions(page, pageSize)
   }
 }

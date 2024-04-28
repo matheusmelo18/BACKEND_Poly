@@ -108,9 +108,14 @@ POST {{baseUrl}}/questions
 Content-Type: application/json
 
 {
+   "question_number": 12,
    "question_text": "Quanto é 2+2?",
    "score_value": 5,
    "intelligence_name": "Lógico-matemática"
 }
 
 ###
+
+# @name fetch_questions_with_pagination
+GET {{baseUrl}}/questions?page=3&pageSize=3
+Content-Type: application/json
