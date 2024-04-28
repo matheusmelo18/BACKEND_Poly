@@ -1,6 +1,6 @@
 import { Body, Controller, Post } from '@nestjs/common'
-import { AccountsService } from './accounts.service'
-import { CreateAccountDtoSchema } from './dto/create-account.dto'
+import { CreateAccountDtoSchema } from '../dtos/create-account.dto'
+import { AccountsService } from '../services/accounts.service'
 
 @Controller('/accounts')
 export class AccountsController {
