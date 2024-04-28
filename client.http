@@ -119,3 +119,19 @@ Content-Type: application/json
 # @name fetch_questions_with_pagination
 GET {{baseUrl}}/questions?page=3&pageSize=3
 Content-Type: application/json
+
+###
+
+# @name create_test_result
+POST {{baseUrl}}/test-results
+Content-Type: application/json
+Authorization: Bearer {{authtoken}}
+
+{
+   "answer_values": [{
+   "question_number": 10,
+   "question_value": 5
+   }]
+}
+
+###
