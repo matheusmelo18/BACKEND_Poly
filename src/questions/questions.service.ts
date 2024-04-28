@@ -20,6 +20,8 @@ export class QuestionsService {
     const { question_number, question_text, score_value, intelligence_name } =
       body
 
+    console.log(this.normalize_name(intelligence_name))
+
     const existingIntelligenceType =
       await this.prisma.intelligenceType.findFirst({
         where: {

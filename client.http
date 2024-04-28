@@ -61,7 +61,7 @@ Content-Type: application/json
 
 {
    "description": "A inteligência linguística está associada à capacidade de linguagem, fala, escrita e expressão de uma pessoa",
-   "name": "Linguística"
+   "name": "Intrapessoal"
 }
 
 ###
@@ -108,10 +108,10 @@ POST {{baseUrl}}/questions
 Content-Type: application/json
 
 {
-   "question_number": 12,
+   "question_number": 32,
    "question_text": "Quanto é 2+2?",
    "score_value": 5,
-   "intelligence_name": "Lógico-matemática"
+   "intelligence_name": "Intrapessoal"
 }
 
 ###
@@ -128,10 +128,105 @@ Content-Type: application/json
 Authorization: Bearer {{authtoken}}
 
 {
-   "answer_values": [{
-   "question_number": 10,
-   "question_value": 5
-   }]
+   "answer_values": [
+    {
+    "question_number": 1, "question_value": 1
+   },
+   {
+    "question_number": 2, "question_value": 2
+   },
+    {
+    "question_number": 3, "question_value": 3
+   },
+   {
+    "question_number": 4, "question_value": 4
+   },
+   {
+    "question_number": 5, "question_value": 5
+   },
+   {
+    "question_number": 6, "question_value": 5
+   },
+   {
+    "question_number": 7, "question_value": 4
+   },
+   {
+    "question_number": 8, "question_value": 3
+   },
+   {
+    "question_number": 9, "question_value": 2
+   },
+   {
+    "question_number": 10, "question_value": 1
+   },
+   {
+    "question_number": 11, "question_value": 1
+   },
+   {
+    "question_number": 12, "question_value": 2
+   },
+   {
+    "question_number": 13, "question_value": 3
+   },
+   {
+    "question_number": 14, "question_value": 4
+   },
+   {
+    "question_number": 15, "question_value": 5
+   },
+   {
+    "question_number": 16, "question_value": 5
+   },
+   {
+    "question_number": 17, "question_value": 4
+   },
+   {
+    "question_number": 18, "question_value": 3
+   },
+   {
+    "question_number": 19, "question_value": 2
+   },
+   {
+    "question_number": 20, "question_value": 1
+   },
+   {
+    "question_number": 21, "question_value": 1
+   },
+   {
+    "question_number": 22, "question_value": 2
+   },
+   {
+    "question_number": 23, "question_value": 3
+   },
+   {
+    "question_number": 24, "question_value": 4
+   },
+   {
+    "question_number": 25, "question_value": 5
+   },
+   {
+    "question_number": 26, "question_value": 5
+   },
+   {
+    "question_number": 27, "question_value": 4
+   },
+   {
+    "question_number": 28, "question_value": 3
+   },
+   {
+    "question_number": 29, "question_value": 2
+   },
+   {
+    "question_number": 30, "question_value": 1
+   },
+   {
+    "question_number": 31, "question_value": 2
+   },
+   {
+    "question_number": 32, "question_value": 3
+   },
+  ]
+
 }
 
 ###

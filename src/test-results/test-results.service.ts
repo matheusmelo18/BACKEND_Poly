@@ -32,6 +32,12 @@ export class TestResultsService {
       throw new NotFoundException('Tipo de Inteligência não existe!')
     }
 
+    // const bestScore = await this.prisma.question.findMany({
+    //   where: {
+    //     id: existingIntelligenceType.id,
+    //   },
+    // })
+
     await this.prisma.testResult.create({
       data: {
         user: {
