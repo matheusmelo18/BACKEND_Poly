@@ -13,6 +13,7 @@ import { envSchema } from './env'
 import { IntelligenceTypesModule } from './intelligence-types/intelligence-types.module'
 import { PrismaService } from './persistence/prisma/prisma.service'
 import { QuestionsModule } from './questions/questions.module'
+import { TestResultsModule } from './test-results/test-results.module'
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { QuestionsModule } from './questions/questions.module'
     IntelligenceTypesModule,
     QuestionsModule,
     CoursesModule,
+    TestResultsModule,
   ],
   controllers: [
     AppController,
