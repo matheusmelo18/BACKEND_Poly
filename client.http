@@ -102,3 +102,15 @@ Content-Type: application/json
 }
 
 ###
+
+# @name create_question_with_intelligence_type
+POST {{baseUrl}}/questions
+Content-Type: application/json
+
+{
+   "question_text": "Quanto é 2+2?",
+   "score_value": 5,
+   "intelligence_name": "Lógico-matemática"
+}
+
+###
