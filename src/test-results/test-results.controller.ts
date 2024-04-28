@@ -1,4 +1,5 @@
 import { CurrentUser } from '@/api/auth/current-user-decorator'
+import { TokenPayload } from '@/api/auth/jwt.strategy'
 import { RoleGuard } from '@/api/auth/role.guard'
 import { Roles } from '@/api/auth/roles.decorator'
 import { Body, Controller, Post, UseGuards } from '@nestjs/common'
