@@ -48,26 +48,6 @@ export class IntelligenceTypesService {
       throw new NotFoundException('Um ou mais tipos de curso não existem')
     }
 
-    class InvalidNameException extends ConflictException {
-      constructor() {
-        super('Números não são permitidos em nomes')
-      }
-    }
-
-    const normalizedName = this.normalize(name)
-
-    if (this.nameValid(normalizedName) === false) {
-      throw new InvalidNameException()
-    }
-
-    const sameIntelligenceType = await this.prisma.intelligenceType.findFirst({
-      where: { name: normalizedName },
-    })
-
-    if (sameIntelligenceType) {
-      throw new ConflictException('Área do conhecimento já cadastrada!')
-    }
-
     if (description.length > 200) {
       throw new Error('A descrição não pode ter mais de 200 caracteres')
     }

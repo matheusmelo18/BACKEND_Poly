@@ -23,8 +23,6 @@ import { TestResultsModule } from './test-results/test-results.module'
     }),
     AuthModule,
     AccountsModule,
-    VocationaltestModule,
-    TestResultModule,
     IntelligenceTypesModule,
     QuestionsModule,
     CoursesModule,
