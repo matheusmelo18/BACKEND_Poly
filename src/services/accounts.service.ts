@@ -37,5 +37,7 @@ export class AccountsService {
         gender: !gender ? null : gender,
       },
     })
+    const returnBody = { name, email, birthdate, role, education, gender }
+    return returnBody
   }
 }
