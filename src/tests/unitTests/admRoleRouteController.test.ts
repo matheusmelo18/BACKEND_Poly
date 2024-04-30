@@ -15,7 +15,7 @@ describe('AdmRoleRoute Controller', () => {
 
   beforeEach(async () => {
     // Mock the guards
-    authGuardMock = mock(AuthGuard) // As any pode ser necessário se o tipo ainda estiver causando problemas
+    authGuardMock = mock(AuthGuard)
     roleGuardMock = mock(RoleGuard)
 
     const module: TestingModule = await Test.createTestingModule({
