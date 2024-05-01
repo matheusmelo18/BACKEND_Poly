@@ -41,7 +41,7 @@ describe('AuthController', () => {
     }
 
     when(
-      prismaServiceMock.user.findUnique(
+      prismaServiceMock.user.findFirst(
         deepEqual({ where: { email: 'test@test.com' } }),
       ),
     ).thenReturn(Promise.resolve(user))
@@ -60,7 +60,7 @@ describe('AuthController', () => {
 
   it('should throw error if user not found', async () => {
     when(
-      prismaServiceMock.user.findUnique(
+      prismaServiceMock.user.findFirst(
         deepEqual({ where: { email: 'wrong@test.com' } }),
       ),
     ).thenReturn(Promise.resolve(null))
