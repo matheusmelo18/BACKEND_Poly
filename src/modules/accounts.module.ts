@@ -1,7 +1,7 @@
+import { AccountsController } from '@/controllers/accounts.controller'
 import { PrismaModule } from '@/persistence/prisma/prisma.module'
+import { AccountsService } from '@/services/accounts.service'
 import { Module } from '@nestjs/common'
-import { AccountsController } from '../controllers/accounts.controller'
-import { AccountsService } from '../services/accounts.service'
 
 @Module({
   controllers: [AccountsController],
