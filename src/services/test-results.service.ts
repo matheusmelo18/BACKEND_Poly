@@ -57,6 +57,37 @@ export class TestResultsService {
       throw new NotFoundException('Tipo de inteligência não encontrado.')
     }
 
+    const intelligenceIds = Object.keys(intelligenceTypeScores)
+
+    const intelligenceTypes = await this.prisma.intelligenceType.findMany({
+      where: {
+        id: {
+          in: intelligenceIds,
+        },
+      },
+    })
+
+    const intelligenceNames = intelligenceTypes.reduce((item, current) => {
+      item[current.id] = current.name
+      return item
+    }, {})
+
+    const intelligenceNamesWithScores = Object.entries(
+      intelligenceTypeScores,
+    ).reduce((item, [id, score]) => {
+      const name = intelligenceNames[id]
+      item[name] = score
+      return item
+    }, {})
+
+    const maxIntellType = await this.prisma.intelligenceType.findFirst({
+      where: {
+        id: maxIntellTypeId,
+      },
+    })
+
+    const maxIntellTypeName = maxIntellType?.name
+
     await this.prisma.testResult.create({
       data: {
         user: {
@@ -72,5 +103,13 @@ export class TestResultsService {
         },
       },
     })
+
+    return {
+      scores: intelligenceNamesWithScores,
+      result: {
+        maxIntellTypeName,
+        maxScore,
+      },
+    }
   }
 }
