@@ -41,9 +41,9 @@ describe('AuthController', () => {
     }
 
     when(
-      prismaServiceMock.user.findFirst(
-        deepEqual({ where: { email: 'test@test.com' } }),
-      ),
+      prismaServiceMock.user.findUnique({
+        where: { email: 'test@test.com' },
+      }),
     ).thenReturn(Promise.resolve(user))
     when(compare('password', user.password)).thenResolve(true)
 
