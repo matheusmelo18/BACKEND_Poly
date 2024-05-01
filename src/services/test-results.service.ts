@@ -57,9 +57,6 @@ export class TestResultsService {
       throw new NotFoundException('Tipo de inteligência não encontrado.')
     }
 
-    console.log(`max_score: ${maxScore}`)
-    console.log(`intel_type_id: ${maxIntellTypeId}`)
-
     await this.prisma.testResult.create({
       data: {
         user: {
