@@ -1,7 +1,7 @@
+import { CreateAccountDtoSchema } from '@/dtos/create-account.dto'
 import { PrismaService } from '@/persistence/prisma/prisma.service'
 import { ConflictException, Injectable } from '@nestjs/common'
 import { hash } from 'bcryptjs'
-import { CreateAccountDtoSchema } from '../dtos/create-account.dto'
 
 @Injectable()
 export class AccountsService {
