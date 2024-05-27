@@ -60,7 +60,7 @@ describe('AdmRoleRoute Controller', () => {
 
     try {
       await controller.handle(req.user)
-      fail('should have thrown an error') // This line should trigger if no error is thrown
+      fail('Access Denied') // This line should trigger if no error is thrown
     } catch (error) {
       // Check if the error is an instance of Error and then access its message property
       if (error instanceof Error) {
