@@ -128,7 +128,7 @@ Content-Type: application/json
 Authorization: Bearer {{authtoken}}
 
 {
-   "answer_values": [
+  "answer_values": [
    {
     "question_number": 1,
     "question_value": 1
@@ -256,7 +256,6 @@ Authorization: Bearer {{authtoken}}
    {
     "question_number": 32,
     "question_value": 3
-   },
+   }
   ]
-
 }
