@@ -1,30 +1,15 @@
-import { AppController } from '@/controllers/app.controller'
 import { AppService } from '@/services/app.service'
-import { Test, TestingModule } from '@nestjs/testing'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 
-describe('AppController', () => {
-  let appController: AppController
+describe('AppService', () => {
+  let appService: AppService
 
-  beforeEach(async () => {
-    const app: TestingModule = await Test.createTestingModule({
-      controllers: [AppController],
-      providers: [
-        {
-          provide: AppService,
-          useValue: {
-            getHealth: vi.fn(() => 'App is alive!'),
-          },
-        },
-      ],
-    }).compile()
-
-    appController = app.get<AppController>(AppController)
+  beforeEach(() => {
+    appService = new AppService()
   })
 
-  describe('getHello', () => {
-    it('should return "App is alive!"', () => {
-      expect(appController.getHello()).toBe('App is alive!')
-    })
+  it('should return "App is alive!"', () => {
+    const result = appService.getHealth()
+    expect(result).toBe('App is alive!')
   })
 })
