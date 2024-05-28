@@ -1,59 +1,59 @@
 /* eslint-disable camelcase */
-import { TokenPayload } from "@/auth/jwt.strategy";
-import { CreateTestResultDtoSchema } from "@/dtos/create-test-result.dto";
-import { PrismaService } from "@/persistence/prisma/prisma.service";
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { TokenPayload } from '@/auth/jwt.strategy'
+import { CreateTestResultDtoSchema } from '@/dtos/create-test-result.dto'
+import { PrismaService } from '@/persistence/prisma/prisma.service'
+import { Injectable, NotFoundException } from '@nestjs/common'
 
 @Injectable()
 export class TestResultsService {
   constructor(private prisma: PrismaService) {}
 
   async create(user: TokenPayload, body: CreateTestResultDtoSchema) {
-    const { answer_values } = body;
+    const { answer_values } = body
 
     const existingUser = await this.prisma.user.findUnique({
       where: {
         id: user.sub,
       },
-    });
+    })
 
     if (!existingUser) {
-      throw new NotFoundException("Usuário não encontrado!");
+      throw new NotFoundException('Usuário não encontrado!')
     }
 
-    const questionNumbers = answer_values.map((av) => av.question_number);
-    const questions = await this.getQuestionsByNumbers(questionNumbers);
+    const questionNumbers = answer_values.map((av) => av.question_number)
+    const questions = await this.getQuestionsByNumbers(questionNumbers)
 
     if (questions.length !== answer_values.length) {
       throw new NotFoundException(
-        "Uma ou mais perguntas não foram encontradas.",
-      );
+        'Uma ou mais perguntas não foram encontradas.',
+      )
     }
 
     const intelligenceTypeScores = this.calcIntelligenceTypeScores(
       answer_values,
       questions,
-    );
+    )
 
     const { maxIntellTypeId, maxScore } = this.findMaxScore(
       intelligenceTypeScores,
-    );
+    )
 
     if (!maxIntellTypeId) {
-      throw new NotFoundException("Tipo de inteligência não encontrado.");
+      throw new NotFoundException('Tipo de inteligência não encontrado.')
     }
 
     const intelligenceNamesWithScores = this.getIntelligenceNamesWithScores(
       intelligenceTypeScores,
-    );
+    )
 
     const maxIntellType = await this.prisma.intelligenceType.findFirst({
       where: {
         id: maxIntellTypeId,
       },
-    });
+    })
 
-    const maxIntellTypeName = maxIntellType?.name;
+    const maxIntellTypeName = maxIntellType?.name
 
     await this.prisma.testResult.create({
       data: {
@@ -69,7 +69,7 @@ export class TestResultsService {
           },
         },
       },
-    });
+    })
 
     return {
       scores: intelligenceNamesWithScores,
@@ -77,65 +77,61 @@ export class TestResultsService {
         maxIntellTypeName,
         maxScore,
       },
-    };
+    }
   }
 
   private async getQuestionsByNumbers(questionNumbers: number[]) {
     return this.prisma.question.findMany({
       where: { question_number: { in: questionNumbers } },
       include: { Intell_type: true },
-    });
+    })
   }
 
   private calcIntelligenceTypeScores(answer_values, questions) {
-    const intelligenceTypeScores = {};
+    const intelligenceTypeScores = {}
 
     answer_values.forEach((answer) => {
       const question = questions.find(
         (q) => q.question_number === answer.question_number,
-      );
+      )
       if (question && question.intell_type_id) {
         if (!intelligenceTypeScores[question.intell_type_id]) {
-          intelligenceTypeScores[question.intell_type_id] = 0;
+          intelligenceTypeScores[question.intell_type_id] = 0
         }
-        intelligenceTypeScores[question.intell_type_id] +=
-          answer.question_value;
+        intelligenceTypeScores[question.intell_type_id] += answer.question_value
       }
-    });
+    })
 
-    return intelligenceTypeScores;
+    return intelligenceTypeScores
   }
 
   private findMaxScore(intelligenceTypeScores): {
-    maxIntellTypeId: string;
-    maxScore: number;
+    maxIntellTypeId: string
+    maxScore: number
   } {
-    const entries = Object.entries(intelligenceTypeScores) as [
-      string,
-      number,
-    ][];
+    const entries = Object.entries(intelligenceTypeScores) as [string, number][]
     const [maxIntellTypeId, maxScore] = entries.reduce(
       (max, current) => (current[1] > max[1] ? current : max),
-      ["", 0] as [string, number],
-    );
+      ['', 0] as [string, number],
+    )
 
-    return { maxIntellTypeId, maxScore };
+    return { maxIntellTypeId, maxScore }
   }
 
   private async getIntelligenceNamesWithScores(
     intelligenceTypeScores: Record<string, number>,
   ) {
-    const intelligenceIds = Object.keys(intelligenceTypeScores);
+    const intelligenceIds = Object.keys(intelligenceTypeScores)
     const intelligenceTypes = await this.prisma.intelligenceType.findMany({
       where: { id: { in: intelligenceIds } },
-    });
+    })
 
     return intelligenceTypes.reduce(
       (result, current) => {
-        result[current.name] = intelligenceTypeScores[current.id];
-        return result;
+        result[current.name] = intelligenceTypeScores[current.id]
+        return result
       },
       {} as Record<string, number>,
-    );
+    )
   }
 }
