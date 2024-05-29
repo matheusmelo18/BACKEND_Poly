@@ -28,8 +28,8 @@ POST {{baseUrl}}/login
 Content-Type: application/json
 
 {
-   "email": "rebeca.santos@example.com",
-   "password": "12345"
+   "email": "admin@polymathech.com",
+   "password": "admin"
 }
 
 ###
