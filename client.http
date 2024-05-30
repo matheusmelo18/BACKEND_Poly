@@ -74,7 +74,7 @@ Content-Type: application/json
    "description": "Refere-se à capacidade de um indivíduo de lidar com raciocínio lógico e operações envolvendo números",
    "name": "Lógico-matemática",
    "courses": [{
-    "name": "Física"
+    "name": "Jornalismo"
    }]
 }
 
@@ -85,7 +85,8 @@ POST {{baseUrl}}/courses
 Content-Type: application/json
 
 {
-   "name": "Física"
+   "name": "Quimica",
+   "description": "Curso de Quimica"
 }
 
 ###

@@ -20,7 +20,7 @@ export class CoursesService {
   }
 
   async create(body: CreateCourseDtoSchema) {
-    const { name, intelligences } = body
+    const { name, intelligences, description } = body
 
     const existingCourse = await this.prisma.course.findFirst({
       where: {
@@ -51,9 +51,14 @@ export class CoursesService {
       )
     }
 
+    if (description && description.length > 200) {
+      throw new Error('A descrição não pode ter mais de 200 caracteres')
+    }
+
     await this.prisma.course.create({
       data: {
         name: this.normalize_name(name),
+        description,
         intell_type: {
           connect: existingIntelligences.map((intell) => ({
             id: intell.id,

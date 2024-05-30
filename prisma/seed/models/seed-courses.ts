@@ -2,14 +2,16 @@ import { ConflictException } from '@nestjs/common'
 import { PrismaClient } from '@prisma/client'
 import { ISeed } from './interface/iseed-model'
 
-const pathJsonCourses = '../resources/entities/json/courses.json'
+const pathJsonCourses = '../resources/entities/json/mocked-courses.json'
 
 export class SeedCourses implements ISeed {
   mocking(prisma: PrismaClient) {
     const coursesNamesList = this.fetchingCourses()
 
-    coursesNamesList.forEach(async (courseName: string) => {
-      await this.createCourse(prisma, courseName)
+    coursesNamesList.forEach(async (course) => {
+      const courseName = course[0]
+      const courseDescription = course[1]
+      await this.createCourse(prisma, courseName, courseDescription)
     })
   }
 
@@ -20,10 +22,16 @@ export class SeedCourses implements ISeed {
     } catch (error) {
       throw new Error('Erro ao carregar arquivo de cursos')
     }
-    return coursesFile.map((courseFile) => courseFile.name)
+
+    const courses = coursesFile.map((curso) => Object.entries(curso)[0])
+    return courses
   }
 
-  private async createCourse(prisma: PrismaClient, courseName: string) {
+  private async createCourse(
+    prisma: PrismaClient,
+    courseName: string,
+    courseDescription: string,
+  ) {
     const existingCourse = await prisma.course.findFirst({
       where: {
         name: courseName,
@@ -37,6 +45,7 @@ export class SeedCourses implements ISeed {
     const course = await prisma.course.create({
       data: {
         name: this.normalize_name(courseName),
+        description: courseDescription,
       },
     })
     console.log('COURSE CREATED ', course)
