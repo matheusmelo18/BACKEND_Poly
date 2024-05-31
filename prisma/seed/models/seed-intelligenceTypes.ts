@@ -9,11 +9,13 @@ export class SeedIntelligenceTypes implements ISeed {
     const intelligenceTypes = this.fetchingIntelligenceTypes()
 
     for (const intType of intelligenceTypes) {
-      const intCourses = intType.courses.map((course: { name: string }) => this.normalize_name(course.name))
-      
+      const intCourses = intType.courses.map((course: { name: string }) =>
+        this.normalize_name(course.name),
+      )
+
       console.log('INTELLIGENCE TYPE ', intType.name)
       console.log('INTELLIGENCE TYPE COURSES ', intType.courses)
-      
+
       await this.createIntelligenceTypes(
         prisma,
         intType.name,
@@ -28,7 +30,7 @@ export class SeedIntelligenceTypes implements ISeed {
     try {
       intTypesFile = require(pathJsonCourses)
     } catch (error) {
-      throw new Error('Erro ao carregar arquivo de cursos')
+      throw new Error('Erro ao carregar arquivo de inteligências')
     }
     return intTypesFile
   }
@@ -61,7 +63,7 @@ export class SeedIntelligenceTypes implements ISeed {
     if (intelligenceTypeDescription.length > 200) {
       throw new Error('A descrição não pode ter mais de 200 caracteres')
     }
-    
+
     await prisma.intelligenceType.create({
       data: {
         description: intelligenceTypeDescription,

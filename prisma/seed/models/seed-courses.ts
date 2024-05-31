@@ -4,7 +4,10 @@ import * as fs from 'fs'
 import * as path from 'path'
 import { ISeed } from './interface/iseed-model'
 
-const pathJsonCourses = path.resolve(__dirname, '../resources/entities/json/mocked-courses.json')
+const pathJsonCourses = path.resolve(
+  __dirname,
+  '../resources/entities/json/mocked-courses.json',
+)
 
 export class SeedCourses implements ISeed {
   async mocking(prisma: PrismaClient) {
