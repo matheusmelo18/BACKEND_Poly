@@ -9,8 +9,8 @@ export class SeedCourses implements ISeed {
     const coursesNamesList = this.fetchingCourses()
 
     coursesNamesList.forEach(async (course) => {
-      const courseName = course[0]
-      const courseDescription = course[1]
+      const courseName: string = course[0]
+      const courseDescription: string = course[1]
       await this.createCourse(prisma, courseName, courseDescription)
     })
   }
@@ -23,7 +23,9 @@ export class SeedCourses implements ISeed {
       throw new Error('Erro ao carregar arquivo de cursos')
     }
 
-    const courses = coursesFile.map((curso) => Object.entries(curso)[0])
+    const courses: [string, string][] = coursesFile.map(
+      (curso: { [key: string]: string }) => Object.entries(curso)[0],
+    )
     return courses
   }
 

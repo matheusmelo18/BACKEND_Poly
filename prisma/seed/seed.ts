@@ -4,26 +4,37 @@ import { SeedCourses } from './models/seed-courses'
 import { SeedUsers } from './models/seed-users'
 
 class Seed {
-  private seeds: ISeed[]
+  private seed: ISeed
 
-  constructor(seedList?: ISeed[]) {
-    this.seeds = seedList || []
+  constructor(seedList: ISeed) {
+    this.seed = seedList
   }
 
-  async mockingDatabase(prisma: PrismaClient, seedList?: ISeed[]) {
-    seedList?.forEach((seed) => {
-      seed.mocking(prisma)
-    })
+  async mockingDatabase(prisma: PrismaClient) {
+    await this.seed.mocking(prisma)
   }
 }
 
 const prisma = new PrismaClient()
-const listSeed = [new SeedUsers(), new SeedCourses()]
-const worker = new Seed(listSeed)
 
-worker
-  .mockingDatabase(prisma, listSeed)
-  .catch((res) => console.log(res))
-  .finally(async () => {
-    prisma.$disconnect()
-  })
+async function main() {
+  const seedUsers = new SeedUsers()
+  const seedCourses = new SeedCourses()
+  // const seedIntelligence = new SeedIntelligenceTypes()
+
+  const workerUsers = new Seed(seedUsers)
+  const workerCourses = new Seed(seedCourses)
+  // const workerIntelligence = new Seed(seedIntelligence)
+
+  try {
+    await workerUsers.mockingDatabase(prisma)
+    await workerCourses.mockingDatabase(prisma)
+    // await workerIntelligence.mockingDatabase(prisma)
+  } catch (error) {
+    console.error(error)
+  } finally {
+    await prisma.$disconnect()
+  }
+}
+
+main()
