@@ -5,14 +5,8 @@ import { SeedIntelligenceTypes } from './models/seed-intelligenceTypes'
 import { SeedUsers } from './models/seed-users'
 
 class Seed {
-  private seed: ISeed
-
-  constructor(seedList: ISeed) {
-    this.seed = seedList
-  }
-
-  async mockingDatabase(prisma: PrismaClient) {
-    await this.seed.mocking(prisma)
+  async mockingDatabase(prisma: PrismaClient, seed: ISeed) {
+    await seed.mocking(prisma)
   }
 }
 
@@ -23,21 +17,19 @@ async function main() {
   const seedCourses = new SeedCourses()
   const seedIntelligence = new SeedIntelligenceTypes()
 
-  const workerUsers = new Seed(seedUsers)
-  const workerCourses = new Seed(seedCourses)
-  const workerIntelligence = new Seed(seedIntelligence)
+  const worker = new Seed()
 
   try {
     console.log("Starting workerCourses mocking...")
-    await workerCourses.mockingDatabase(prisma)
+    await worker.mockingDatabase(prisma, seedCourses)
     console.log("Finished workerCourses mocking.")
 
     console.log("Starting workerUsers mocking...")
-    await workerUsers.mockingDatabase(prisma)
+    await worker.mockingDatabase(prisma, seedUsers)
     console.log("Finished workerUsers mocking.")
 
     console.log("Starting workerIntelligence mocking...")
-    await workerIntelligence.mockingDatabase(prisma)
+    await worker.mockingDatabase(prisma, seedIntelligence)
     console.log("Finished workerIntelligence mocking.")
   } catch (error) {
     console.error("Error during seeding:", error)
