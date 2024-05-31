@@ -1,24 +1,26 @@
 import { ConflictException } from '@nestjs/common'
 import { PrismaClient } from '@prisma/client'
+import * as fs from 'fs'
+import * as path from 'path'
 import { ISeed } from './interface/iseed-model'
 
-const pathJsonCourses = '../resources/entities/json/mocked-courses.json'
+const pathJsonCourses = path.resolve(__dirname, '../resources/entities/json/mocked-courses.json')
 
 export class SeedCourses implements ISeed {
-  mocking(prisma: PrismaClient) {
+  async mocking(prisma: PrismaClient) {
     const coursesNamesList = this.fetchingCourses()
 
-    coursesNamesList.forEach(async (course) => {
+    for (const course of coursesNamesList) {
       const courseName: string = course[0]
       const courseDescription: string = course[1]
       await this.createCourse(prisma, courseName, courseDescription)
-    })
+    }
   }
 
   private fetchingCourses() {
     let coursesFile
     try {
-      coursesFile = require(pathJsonCourses)
+      coursesFile = JSON.parse(fs.readFileSync(pathJsonCourses, 'utf-8'))
     } catch (error) {
       throw new Error('Erro ao carregar arquivo de cursos')
     }

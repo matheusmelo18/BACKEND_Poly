@@ -7,41 +7,37 @@ const pathJsonCourses = '../resources/entities/json/intelligenceTypes.json'
 export class SeedIntelligenceTypes implements ISeed {
   async mocking(prisma: PrismaClient) {
     const intelligenceTypes = this.fetchingIntelligenceTypes()
-    const courses: string[] = []
 
     for (const intType of intelligenceTypes) {
-      const courseNames: string[] = intType.courses.map(
-        (course: { name: string }) => course.name,
-      )
-      courses.push(...courseNames)
-    }
-
-    for (const intType of intelligenceTypes) {
+      const intCourses = intType.courses.map((course: { name: string }) => this.normalize_name(course.name))
+      
+      console.log('INTELLIGENCE TYPE ', intType.name)
+      console.log('INTELLIGENCE TYPE COURSES ', intType.courses)
+      
       await this.createIntelligenceTypes(
         prisma,
         intType.name,
         intType.description,
-        intType.courses,
+        { courses: intCourses },
       )
     }
   }
 
   private fetchingIntelligenceTypes() {
-    let intTypes
+    let intTypesFile
     try {
-      intTypes = require(pathJsonCourses)
+      intTypesFile = require(pathJsonCourses)
     } catch (error) {
       throw new Error('Erro ao carregar arquivo de cursos')
     }
-
-    return intTypes
+    return intTypesFile
   }
 
   private async createIntelligenceTypes(
     prisma: PrismaClient,
     intelligenceTypeName: string,
     intelligenceTypeDescription: string,
-    intelligenceTypeCourses: string[],
+    intelligenceTypeCourses: { courses: string[] },
   ) {
     const existingIntelligenceType = await prisma.intelligenceType.findFirst({
       where: {
@@ -56,7 +52,7 @@ export class SeedIntelligenceTypes implements ISeed {
     const existingCourses = await prisma.course.findMany({
       where: {
         name: {
-          in: intelligenceTypeCourses,
+          in: intelligenceTypeCourses.courses,
         },
       },
     })
@@ -65,6 +61,7 @@ export class SeedIntelligenceTypes implements ISeed {
     if (intelligenceTypeDescription.length > 200) {
       throw new Error('A descrição não pode ter mais de 200 caracteres')
     }
+    
     await prisma.intelligenceType.create({
       data: {
         description: intelligenceTypeDescription,

@@ -2,7 +2,7 @@
   {
     "name": "Lógico-matemática",
     "description": "Refere-se à capacidade de um indivíduo de lidar com raciocínio lógico e operações envolvendo números",
-    "courses": [{ "name": "Administração" }]
+    "courses": [{ "name": "Administração" }, { "name": "Arquitetura e Urbanismo" }, { "name": "Ciência da Computação" }]
   },
   {
     "name": "Espacial",
