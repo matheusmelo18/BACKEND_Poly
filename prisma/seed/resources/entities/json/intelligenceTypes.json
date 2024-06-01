@@ -37,6 +37,6 @@
   {
     "name": "Interpessoal",
     "description": "Habilidade em compreender e interagir efetivamente com outras pessoas",
-    "courses": [{ "name": "Relações Internacionais" }]
+    "courses": [{ "name": "Relações Internacionais" }, { "name": "Teste" }, { "name": "Teste2" }]
   }
 ]

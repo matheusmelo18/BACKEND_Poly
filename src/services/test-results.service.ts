@@ -54,6 +54,16 @@ export class TestResultsService {
     })
 
     const maxIntellTypeName = maxIntellType?.name
+    const maxIntellTypeDescription = maxIntellType?.description
+    const maxIntellTypeCourses = await this.prisma.course.findMany({
+      where: {
+        intell_type: {
+          some: {
+            id: maxIntellTypeId,
+          },
+        },
+      },
+    })
 
     await this.prisma.testResult.create({
       data: {
@@ -75,6 +85,11 @@ export class TestResultsService {
       scores: intelligenceNamesWithScores,
       result: {
         maxIntellTypeName,
+        maxIntellTypeDescription,
+        "maxIntellTypeCourses": maxIntellTypeCourses.map((course) => ({
+          name: course.name,
+          description: course.description,
+        })),
         maxScore,
       },
     }
@@ -131,7 +146,7 @@ export class TestResultsService {
         result[current.name] = intelligenceTypeScores[current.id]
         return result
       },
-      {} as Record<string, number>,
+      {}
     )
   }
 }
