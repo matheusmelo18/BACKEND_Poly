@@ -11,6 +11,7 @@ import { UserRoleRoute } from '@/controllers/user-role-route.controller'
 import { PrismaService } from '@/persistence/prisma/prisma.service'
 import { AppService } from '@/services/app.service'
 
+import { MailService } from '@/services/mail.service'
 import { AccountsModule } from './accounts.module'
 import { AuthModule } from './auth.module'
 import { CoursesModule } from './courses.module'
@@ -38,6 +39,6 @@ import { TestResultsModule } from './test-results.module'
     UserRoleRoute,
     AdmRoleRoute,
   ],
-  providers: [AppService, PrismaService],
+  providers: [AppService, PrismaService, MailService],
 })
 export class AppModule {}
