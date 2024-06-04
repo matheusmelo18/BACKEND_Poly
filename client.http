@@ -28,7 +28,7 @@ POST {{baseUrl}}/login
 Content-Type: application/json
 
 {
-   "email": "rebeca.santos@example.com",
+   "email": "user@example.com",
    "password": "12345"
 }
 
@@ -74,7 +74,7 @@ Content-Type: application/json
    "description": "Refere-se à capacidade de um indivíduo de lidar com raciocínio lógico e operações envolvendo números",
    "name": "Lógico-matemática",
    "courses": [{
-    "name": "Física"
+    "name": "Jornalismo"
    }]
 }
 
@@ -85,7 +85,8 @@ POST {{baseUrl}}/courses
 Content-Type: application/json
 
 {
-   "name": "Física"
+   "name": "Quimica",
+   "description": "Curso de Quimica"
 }
 
 ###
@@ -128,7 +129,7 @@ Content-Type: application/json
 Authorization: Bearer {{authtoken}}
 
 {
-   "answer_values": [
+  "answer_values": [
    {
     "question_number": 1,
     "question_value": 1
@@ -256,7 +257,6 @@ Authorization: Bearer {{authtoken}}
    {
     "question_number": 32,
     "question_value": 3
-   },
+   }
   ]
-
 }
