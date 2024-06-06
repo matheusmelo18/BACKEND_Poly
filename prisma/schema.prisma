@@ -82,6 +82,7 @@ model IntelligenceType {
 model Course {
   id          String             @id @default(uuid())
   name        String
+  description String
   intell_type IntelligenceType[]
   created_at  DateTime           @default(now())
   updated_at  DateTime           @default(now())
