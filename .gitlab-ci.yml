@@ -6,15 +6,20 @@ cache:
   paths:
     - node_modules/
 
+variables:
+  DATABASE_URL: "postgresql://postgres:postgres@postgres:5432/polymathech?schema=public"
+
 build:
   stage: build
   tags:
     - main-runner
+  services:
+    - postgres:latest
   script:
     - echo "Building the application..."
     - npm install
     - npx prisma migrate dev --name init
-    - npx prisma migrate reset
+    - npx prisma migrate reset -force
     - npm run build
   only:
     - main
