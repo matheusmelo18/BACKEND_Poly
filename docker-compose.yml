@@ -3,7 +3,7 @@ version: '3.8'
 services:
   postgres:
     container_name: polymathech-pg
-    image: postgres
+    image: postgres:latest
     ports:
       - 5433:5432
     environment:
@@ -11,19 +11,30 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: polymathech
       PGDATA: /data/postgres
+    networks:
+      - shared-network
     volumes:
-      - ./data/pg:/data/postgres
+      - shared-volumes:/data/postgres
 
   nestjs:
     container_name: polymathech-nestjs
     build: .
     ports:
-      - 3000:3000
+      - 3333:3000
     depends_on:
       - postgres
+    env_file:
+      - .env
     environment:
-      DATABASE_HOST: postgres
-      DATABASE_PORT: 5432
-      DATABASE_USER: postgres
-      DATABASE_PASSWORD: postgres
-      DATABASE_DB: polymathech
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: polymathech
+    networks:
+      - shared-network
+      
+volumes:
+  shared-volumes:
+networks:
+  shared-network:

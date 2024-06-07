@@ -1,23 +1,22 @@
-# Use the official Node.js image as the base image
-FROM node:14
+FROM node:lts
 
-# Set the working directory
+RUN apt-get update && apt-get install -y postgresql-client
+
 WORKDIR /app
 
-# Copy package.json and package-lock.json to the working directory
-COPY package*.json ./
+COPY package*.json .
 
-# Install dependencies
 RUN npm install
 
-# Copy the rest of the application code to the working directory
 COPY . .
 
-# Build the application
+COPY entrypoint.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
 RUN npm run build
 
-# Expose the application port
 EXPOSE 3000
 
-# Start the application
+ENTRYPOINT ["entrypoint.sh"]
+
 CMD ["npm", "run", "start:prod"]
