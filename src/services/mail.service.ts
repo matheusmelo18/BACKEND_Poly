@@ -8,7 +8,7 @@ export class MailService {
   private transporter: nodemailer.Transporter
   constructor(private configService: ConfigService<Env, true>) {
     this.transporter = nodemailer.createTransport({
-      host: 'smtp.ethereal.email',
+      host: 'smtp.gmail.com',
       port: 587,
       auth: {
         user: this.configService.get('MAILER_USER', { infer: true }),

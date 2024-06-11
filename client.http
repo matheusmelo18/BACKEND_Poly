@@ -13,7 +13,7 @@ Content-Type: application/json
 
 {
    "name": "Rebeca Santos",
-   "email": "rebeca.santos@example.com",
+   "email": "francisco.pippi@hotmail.com",
    "password": "12345",
    "birthdate": "2003-05-28",
    "role": "USER",
