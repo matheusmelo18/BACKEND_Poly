@@ -43,6 +43,7 @@ export class TestResultsService {
       throw new NotFoundException('Tipo de inteligência não encontrado.')
     }
 
+    // To Review: This function is not returning the correct answer
     const intelligenceNamesWithScores =
       await this.getIntelligenceNamesWithScores(intelligenceTypeScores)
 
@@ -110,25 +111,95 @@ export class TestResultsService {
       )
       if (question && question.intell_type_id) {
         if (!intelligenceTypeScores[question.intell_type_id]) {
-          intelligenceTypeScores[question.intell_type_id] = 0
+          intelligenceTypeScores[question.intell_type_id] = {
+            score: 0,
+            questionsCount: 0,
+            questionsMaxScoreCount: 0,
+            questionMaxScore: 0,
+            questionMinScore: 0
+          }
         }
-        intelligenceTypeScores[question.intell_type_id] += answer.question_value
+        intelligenceTypeScores[question.intell_type_id].score += answer.answer_value
+        intelligenceTypeScores[question.intell_type_id].questionsCount++
+        
+        if (answer.answer_value === 5){
+          intelligenceTypeScores[question.intell_type_id].questionsMaxScoreCount++
+        }
+        if (answer.answer_value > intelligenceTypeScores[question.intell_type_id].questionMaxScore){
+          intelligenceTypeScores[question.intell_type_id].questionMaxScore = answer.answer_value
+        }
+        if (answer.answer_value < intelligenceTypeScores[question.intell_type_id].questionMinScore){
+          intelligenceTypeScores[question.intell_type_id].questionMinScore = answer.answer_value
+        }
       }
     })
 
-    return intelligenceTypeScores
+    const intelligenceTypeScoresAverage = this.averageAnswers(intelligenceTypeScores)
+
+    return intelligenceTypeScoresAverage
+  }
+
+  private averageAnswers(intelligenceTypeScores) {
+    const intelligenceTypeScoresAverage = {}
+    const intelligenceTypes = Object.keys(intelligenceTypeScores);
+
+    intelligenceTypes.forEach((intType) => {
+      if (intelligenceTypeScoresAverage[intType] === undefined) {
+        intelligenceTypeScoresAverage[intType] = {
+          score: 0,
+          questionsMaxScoreCount: intelligenceTypeScores[intType].questionsMaxScoreCount,
+          questionMaxScore: intelligenceTypeScores[intType].questionMaxScore,
+          questionMinScore: intelligenceTypeScores[intType].questionMinScore,
+          questionCount: intelligenceTypeScores[intType].questionsCount
+        }
+      }
+      intelligenceTypeScoresAverage[intType].score = intelligenceTypeScores[intType].score / intelligenceTypeScores[intType].questionCount
+    })
+
+    return intelligenceTypeScoresAverage
   }
 
   private findMaxScore(intelligenceTypeScores): {
     maxIntellTypeId: string
     maxScore: number
   } {
-    const entries = Object.entries(intelligenceTypeScores) as [string, number][]
-    const [maxIntellTypeId, maxScore] = entries.reduce(
-      (max, current) => (current[1] > max[1] ? current : max),
-      ['', 0] as [string, number],
-    )
+    let maxIntellType = {
+      score: 0,
+      questionsMaxScoreCount: 0,
+      questionMaxScore: 0,
+      questionMinScore: 0,
+      questionCount: 0
+    };
 
+    let maxIntellTypeId = '';
+
+    intelligenceTypeScores.forEach((intType) => {
+      if (intType.score > maxIntellType.score) {
+        maxIntellType = intelligenceTypeScores[intType]
+        maxIntellTypeId = intType
+      } else if (intType.score === maxIntellType.score) {
+        if (intType.questionsMaxScoreCount > maxIntellType.questionsMaxScoreCount) {
+          maxIntellType = intelligenceTypeScores[intType]
+          maxIntellTypeId = intType
+        } else if (intType.questionsMaxScoreCount === maxIntellType.questionsMaxScoreCount) {
+          const intTypeVariance = intType.questionMaxScore - intType.questionMinScore
+          const maxIntellTypeVariance = maxIntellType.questionMaxScore - maxIntellType.questionMinScore
+
+          if (intTypeVariance > maxIntellTypeVariance) {
+            maxIntellType = intelligenceTypeScores[intType]
+            maxIntellTypeId = intType
+          } else if (intTypeVariance === maxIntellTypeVariance) {
+            if (intType.questionCount > maxIntellType.questionCount) {
+              maxIntellType = intelligenceTypeScores[intType]
+              maxIntellTypeId = intType
+            }
+          }
+        }
+      }
+    })
+    
+    const maxScore = maxIntellType.score
+    
     return { maxIntellTypeId, maxScore }
   }
 
