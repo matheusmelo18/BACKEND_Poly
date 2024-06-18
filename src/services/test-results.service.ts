@@ -112,11 +112,6 @@ export class TestResultsService {
       },
     });
 
-    await this.mailService.sendResultMail(
-      existingUser.email,
-      maxIntellTypeName,
-    );
-
     return {
       scores: intelligenceNamesWithScores,
       result: {
@@ -128,26 +123,23 @@ export class TestResultsService {
         })),
         maxScore,
       },
-<<<<<<< HEAD
     };
-=======
-    }
   }
 
   private async getQuestionsByNumbers(questionNumbers: number[]) {
     return this.prisma.question.findMany({
       where: { question_number: { in: questionNumbers } },
       include: { Intell_type: true },
-    })
+    });
   }
 
   private calcIntelligenceTypeScores(answer_values, questions) {
-    const intelligenceTypeScores = {}
+    const intelligenceTypeScores = {};
 
     answer_values.forEach((answer) => {
       const question = questions.find(
         (q) => q.question_number === answer.question_number,
-      )
+      );
       if (question && question.intell_type_id) {
         if (!intelligenceTypeScores[question.intell_type_id]) {
           intelligenceTypeScores[question.intell_type_id] = {
@@ -156,44 +148,44 @@ export class TestResultsService {
             questionsMaxScoreCount: 0,
             questionMaxScore: 0,
             questionMinScore: 0,
-          }
+          };
         }
         intelligenceTypeScores[question.intell_type_id].score +=
-          answer.question_value
-        intelligenceTypeScores[question.intell_type_id].questionsCount++
+          answer.question_value;
+        intelligenceTypeScores[question.intell_type_id].questionsCount++;
 
         // Desempate
         if (answer.question_value === 5) {
           intelligenceTypeScores[question.intell_type_id]
-            .questionsMaxScoreCount++
+            .questionsMaxScoreCount++;
         }
         if (
           answer.question_value >
           intelligenceTypeScores[question.intell_type_id].questionMaxScore
         ) {
           intelligenceTypeScores[question.intell_type_id].questionMaxScore =
-            answer.question_value
+            answer.question_value;
         }
         if (
           answer.question_value <
           intelligenceTypeScores[question.intell_type_id].questionMinScore
         ) {
           intelligenceTypeScores[question.intell_type_id].questionMinScore =
-            answer.question_value
+            answer.question_value;
         }
       }
-    })
+    });
 
     const intelligenceTypeScoresAverage = this.averageAnswers(
       intelligenceTypeScores,
-    )
+    );
 
-    return intelligenceTypeScoresAverage
+    return intelligenceTypeScoresAverage;
   }
 
   private averageAnswers(intelligenceTypeScores) {
-    const intelligenceTypeScoresAverage = {}
-    const intelligenceTypesKeys = Object.keys(intelligenceTypeScores)
+    const intelligenceTypeScoresAverage = {};
+    const intelligenceTypesKeys = Object.keys(intelligenceTypeScores);
 
     intelligenceTypesKeys.forEach((intTypeId) => {
       if (!intelligenceTypeScoresAverage[intTypeId]) {
@@ -204,21 +196,22 @@ export class TestResultsService {
           questionMaxScore: intelligenceTypeScores[intTypeId].questionMaxScore,
           questionMinScore: intelligenceTypeScores[intTypeId].questionMinScore,
           questionsCount: intelligenceTypeScores[intTypeId].questionsCount,
-        }
-        const result = 
+        };
+        const result =
           intelligenceTypeScores[intTypeId].score /
-          intelligenceTypeScores[intTypeId].questionsCount
+          intelligenceTypeScores[intTypeId].questionsCount;
 
-        intelligenceTypeScoresAverage[intTypeId].score = Math.round(result * 100) / 100
+        intelligenceTypeScoresAverage[intTypeId].score =
+          Math.round(result * 100) / 100;
       }
-    })
+    });
 
-    return intelligenceTypeScoresAverage
+    return intelligenceTypeScoresAverage;
   }
 
   private findMaxScore(intelligenceTypeScores): {
-    maxIntellTypeId: string
-    maxScore: number
+    maxIntellTypeId: string;
+    maxScore: number;
   } {
     let maxIntellType = {
       score: 0,
@@ -226,14 +219,14 @@ export class TestResultsService {
       questionMaxScore: 0,
       questionMinScore: 0,
       questionCount: 0,
-    }
-    let maxIntellTypeId = ''
-    const intelligenceTypeIds = Object.keys(intelligenceTypeScores)
+    };
+    let maxIntellTypeId = "";
+    const intelligenceTypeIds = Object.keys(intelligenceTypeScores);
 
     intelligenceTypeIds.forEach((intTypeId) => {
       if (intelligenceTypeScores[intTypeId].score > maxIntellType.score) {
-        maxIntellType = intelligenceTypeScores[intTypeId]
-        maxIntellTypeId = intTypeId
+        maxIntellType = intelligenceTypeScores[intTypeId];
+        maxIntellTypeId = intTypeId;
       } else if (
         intelligenceTypeScores[intTypeId].score === maxIntellType.score
       ) {
@@ -241,81 +234,80 @@ export class TestResultsService {
           intelligenceTypeScores[intTypeId].questionsMaxScoreCount >
           maxIntellType.questionsMaxScoreCount
         ) {
-          maxIntellType = intelligenceTypeScores[intTypeId]
-          maxIntellTypeId = intTypeId
+          maxIntellType = intelligenceTypeScores[intTypeId];
+          maxIntellTypeId = intTypeId;
         } else if (
           intelligenceTypeScores[intTypeId].questionsMaxScoreCount ===
           maxIntellType.questionsMaxScoreCount
         ) {
           const intTypeVariance =
             intelligenceTypeScores[intTypeId].questionMaxScore -
-            intelligenceTypeScores[intTypeId].questionMinScore
+            intelligenceTypeScores[intTypeId].questionMinScore;
           const maxIntellTypeVariance =
-            maxIntellType.questionMaxScore - maxIntellType.questionMinScore
+            maxIntellType.questionMaxScore - maxIntellType.questionMinScore;
 
           if (intTypeVariance > maxIntellTypeVariance) {
-            maxIntellType = intelligenceTypeScores[intTypeId]
-            maxIntellTypeId = intTypeId
+            maxIntellType = intelligenceTypeScores[intTypeId];
+            maxIntellTypeId = intTypeId;
           } else if (intTypeVariance === maxIntellTypeVariance) {
             if (
               intelligenceTypeScores[intTypeId].questionCount >
               maxIntellType.questionCount
             ) {
-              maxIntellType = intelligenceTypeScores[intTypeId]
-              maxIntellTypeId = intTypeId
+              maxIntellType = intelligenceTypeScores[intTypeId];
+              maxIntellTypeId = intTypeId;
             }
           }
         }
       }
-    })
-    const maxScore = maxIntellType.score
+    });
+    const maxScore = maxIntellType.score;
 
-    return { maxIntellTypeId, maxScore }
+    return { maxIntellTypeId, maxScore };
   }
 
   private async getIntelligenceNamesWithScores(
     intelligenceTypeScores: Record<
       string,
       {
-        score: number
-        questionsMaxScoreCount: number
-        questionMaxScore: number
-        questionMinScore: number
-        questionCount: number
+        score: number;
+        questionsMaxScoreCount: number;
+        questionMaxScore: number;
+        questionMinScore: number;
+        questionCount: number;
       }
     >,
   ): Promise<Record<string, number>> {
-    const intelligenceIds = Object.keys(intelligenceTypeScores)
+    const intelligenceIds = Object.keys(intelligenceTypeScores);
     const intelligenceTypes = await this.prisma.intelligenceType.findMany({
       where: { id: { in: intelligenceIds } },
-    })
+    });
 
     const intelligenceNames: Record<string, string> = intelligenceTypes.reduce(
       (item, current) => {
-        item[current.id] = current.name
-        return item
+        item[current.id] = current.name;
+        return item;
       },
       {} as Record<string, string>,
-    )
+    );
 
     if (Object.keys(intelligenceNames).length === 0) {
-      return {}
+      return {};
     }
 
     const intelligenceNamesWithScores: Record<string, number> = Object.entries(
       intelligenceTypeScores,
     ).reduce(
       (item, [id, details]) => {
-        const name = intelligenceNames[id]
+        const name = intelligenceNames[id];
         if (name) {
-          item[name] = details.score
+          item[name] = details.score;
         }
-        return item
+        return item;
       },
       {} as Record<string, number>,
-    )
+    );
 
-    return intelligenceNamesWithScores
->>>>>>> f35a3e209abdc839febb3a52b28150253ca4795f
+    return intelligenceNamesWithScores;
   }
 }
