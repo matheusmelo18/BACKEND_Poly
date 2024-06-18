@@ -1,3 +1,26 @@
+-- CreateEnum
+CREATE TYPE "Role" AS ENUM ('USER', 'ADMIN');
+
+-- CreateEnum
+CREATE TYPE "Education" AS ENUM ('FUNDAMENTAL', 'MEDIO', 'GRADUACAO', 'POSGRADUACAO', 'MESTRADO', 'DOUTORADO');
+
+-- CreateEnum
+CREATE TYPE "Gender" AS ENUM ('HOMEM', 'MULHER', 'OUTRO');
+
+-- CreateTable
+CREATE TABLE "users" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "password" TEXT NOT NULL,
+    "birthdate" DATE,
+    "role" "Role" NOT NULL DEFAULT 'USER',
+    "education" "Education",
+    "gender" "Gender",
+
+    CONSTRAINT "users_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateTable
 CREATE TABLE "test_results" (
     "id" TEXT NOT NULL,
@@ -37,7 +60,6 @@ CREATE TABLE "intelligence_types" (
 CREATE TABLE "courses" (
     "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
-    "description" TEXT NOT NULL,
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -49,6 +71,9 @@ CREATE TABLE "_CourseToIntelligenceType" (
     "A" TEXT NOT NULL,
     "B" TEXT NOT NULL
 );
+
+-- CreateIndex
+CREATE UNIQUE INDEX "users_email_key" ON "users"("email");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "questions_question_number_key" ON "questions"("question_number");
