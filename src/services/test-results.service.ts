@@ -116,44 +116,62 @@ export class TestResultsService {
             questionsCount: 0,
             questionsMaxScoreCount: 0,
             questionMaxScore: 0,
-            questionMinScore: 0
+            questionMinScore: 0,
           }
         }
-        intelligenceTypeScores[question.intell_type_id].score += answer.answer_value
+        intelligenceTypeScores[question.intell_type_id].score +=
+          answer.question_value
         intelligenceTypeScores[question.intell_type_id].questionsCount++
-        
-        if (answer.answer_value === 5){
-          intelligenceTypeScores[question.intell_type_id].questionsMaxScoreCount++
+        console.log(question.intell_type_id)
+        console.log(intelligenceTypeScores[question.intell_type_id])
+
+        // Desempate
+        if (answer.question_value === 5) {
+          intelligenceTypeScores[question.intell_type_id]
+            .questionsMaxScoreCount++
         }
-        if (answer.answer_value > intelligenceTypeScores[question.intell_type_id].questionMaxScore){
-          intelligenceTypeScores[question.intell_type_id].questionMaxScore = answer.answer_value
+        if (
+          answer.question_value >
+          intelligenceTypeScores[question.intell_type_id].questionMaxScore
+        ) {
+          intelligenceTypeScores[question.intell_type_id].questionMaxScore =
+            answer.question_value
         }
-        if (answer.answer_value < intelligenceTypeScores[question.intell_type_id].questionMinScore){
-          intelligenceTypeScores[question.intell_type_id].questionMinScore = answer.answer_value
+        if (
+          answer.question_value <
+          intelligenceTypeScores[question.intell_type_id].questionMinScore
+        ) {
+          intelligenceTypeScores[question.intell_type_id].questionMinScore =
+            answer.question_value
         }
       }
     })
 
-    const intelligenceTypeScoresAverage = this.averageAnswers(intelligenceTypeScores)
+    const intelligenceTypeScoresAverage = this.averageAnswers(
+      intelligenceTypeScores,
+    )
 
     return intelligenceTypeScoresAverage
   }
 
   private averageAnswers(intelligenceTypeScores) {
     const intelligenceTypeScoresAverage = {}
-    const intelligenceTypes = Object.keys(intelligenceTypeScores);
+    const intelligenceTypesKeys = Object.keys(intelligenceTypeScores)
 
-    intelligenceTypes.forEach((intType) => {
-      if (intelligenceTypeScoresAverage[intType] === undefined) {
-        intelligenceTypeScoresAverage[intType] = {
+    intelligenceTypesKeys.forEach((intTypeId) => {
+      if (intelligenceTypeScoresAverage[intTypeId] === undefined) {
+        intelligenceTypeScoresAverage[intTypeId] = {
           score: 0,
-          questionsMaxScoreCount: intelligenceTypeScores[intType].questionsMaxScoreCount,
-          questionMaxScore: intelligenceTypeScores[intType].questionMaxScore,
-          questionMinScore: intelligenceTypeScores[intType].questionMinScore,
-          questionCount: intelligenceTypeScores[intType].questionsCount
+          questionsMaxScoreCount:
+            intelligenceTypeScores[intTypeId].questionsMaxScoreCount,
+          questionMaxScore: intelligenceTypeScores[intTypeId].questionMaxScore,
+          questionMinScore: intelligenceTypeScores[intTypeId].questionMinScore,
+          questionCount: intelligenceTypeScores[intTypeId].questionsCount,
         }
+        intelligenceTypeScoresAverage[intTypeId].score =
+          intelligenceTypeScores[intTypeId].score /
+          intelligenceTypeScores[intTypeId].questionCount
       }
-      intelligenceTypeScoresAverage[intType].score = intelligenceTypeScores[intType].score / intelligenceTypeScores[intType].questionCount
     })
 
     return intelligenceTypeScoresAverage
@@ -168,43 +186,66 @@ export class TestResultsService {
       questionsMaxScoreCount: 0,
       questionMaxScore: 0,
       questionMinScore: 0,
-      questionCount: 0
-    };
+      questionCount: 0,
+    }
+    let maxIntellTypeId = ''
+    const intelligenceTypeIds = Object.keys(intelligenceTypeScores)
 
-    let maxIntellTypeId = '';
-
-    intelligenceTypeScores.forEach((intType) => {
-      if (intType.score > maxIntellType.score) {
-        maxIntellType = intelligenceTypeScores[intType]
-        maxIntellTypeId = intType
-      } else if (intType.score === maxIntellType.score) {
-        if (intType.questionsMaxScoreCount > maxIntellType.questionsMaxScoreCount) {
-          maxIntellType = intelligenceTypeScores[intType]
-          maxIntellTypeId = intType
-        } else if (intType.questionsMaxScoreCount === maxIntellType.questionsMaxScoreCount) {
-          const intTypeVariance = intType.questionMaxScore - intType.questionMinScore
-          const maxIntellTypeVariance = maxIntellType.questionMaxScore - maxIntellType.questionMinScore
+    intelligenceTypeIds.forEach((intTypeId) => {
+      if (intelligenceTypeScores[intTypeId].score > maxIntellType.score) {
+        maxIntellType = intelligenceTypeScores[intTypeId]
+        maxIntellTypeId = intTypeId
+      } else if (
+        intelligenceTypeScores[intTypeId].score === maxIntellType.score
+      ) {
+        if (
+          intelligenceTypeScores[intTypeId].questionsMaxScoreCount >
+          maxIntellType.questionsMaxScoreCount
+        ) {
+          maxIntellType = intelligenceTypeScores[intTypeId]
+          maxIntellTypeId = intTypeId
+        } else if (
+          intelligenceTypeScores[intTypeId].questionsMaxScoreCount ===
+          maxIntellType.questionsMaxScoreCount
+        ) {
+          const intTypeVariance =
+            intelligenceTypeScores[intTypeId].questionMaxScore -
+            intelligenceTypeScores[intTypeId].questionMinScore
+          const maxIntellTypeVariance =
+            maxIntellType.questionMaxScore - maxIntellType.questionMinScore
 
           if (intTypeVariance > maxIntellTypeVariance) {
-            maxIntellType = intelligenceTypeScores[intType]
-            maxIntellTypeId = intType
+            maxIntellType = intelligenceTypeScores[intTypeId]
+            maxIntellTypeId = intTypeId
           } else if (intTypeVariance === maxIntellTypeVariance) {
-            if (intType.questionCount > maxIntellType.questionCount) {
-              maxIntellType = intelligenceTypeScores[intType]
-              maxIntellTypeId = intType
+            if (
+              intelligenceTypeScores[intTypeId].questionCount >
+              maxIntellType.questionCount
+            ) {
+              maxIntellType = intelligenceTypeScores[intTypeId]
+              maxIntellTypeId = intTypeId
             }
           }
         }
       }
     })
-    
+
     const maxScore = maxIntellType.score
-    
+
     return { maxIntellTypeId, maxScore }
   }
 
   private async getIntelligenceNamesWithScores(
-    intelligenceTypeScores: Record<string, number>,
+    intelligenceTypeScores: Record<
+      string,
+      {
+        score: number
+        questionsMaxScoreCount: number
+        questionMaxScore: number
+        questionMinScore: number
+        questionCount: number
+      }
+    >,
   ): Promise<Record<string, number>> {
     const intelligenceIds = Object.keys(intelligenceTypeScores)
     const intelligenceTypes = await this.prisma.intelligenceType.findMany({
@@ -226,10 +267,10 @@ export class TestResultsService {
     const intelligenceNamesWithScores: Record<string, number> = Object.entries(
       intelligenceTypeScores,
     ).reduce(
-      (item, [id, score]) => {
+      (item, [id, details]) => {
         const name = intelligenceNames[id]
         if (name) {
-          item[name] = score
+          item[name] = details.score
         }
         return item
       },
