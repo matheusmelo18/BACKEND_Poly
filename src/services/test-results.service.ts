@@ -122,8 +122,6 @@ export class TestResultsService {
         intelligenceTypeScores[question.intell_type_id].score +=
           answer.question_value
         intelligenceTypeScores[question.intell_type_id].questionsCount++
-        console.log(question.intell_type_id)
-        console.log(intelligenceTypeScores[question.intell_type_id])
 
         // Desempate
         if (answer.question_value === 5) {
@@ -159,18 +157,20 @@ export class TestResultsService {
     const intelligenceTypesKeys = Object.keys(intelligenceTypeScores)
 
     intelligenceTypesKeys.forEach((intTypeId) => {
-      if (intelligenceTypeScoresAverage[intTypeId] === undefined) {
+      if (!intelligenceTypeScoresAverage[intTypeId]) {
         intelligenceTypeScoresAverage[intTypeId] = {
-          score: 0,
+          score: intelligenceTypeScores[intTypeId].score,
           questionsMaxScoreCount:
             intelligenceTypeScores[intTypeId].questionsMaxScoreCount,
           questionMaxScore: intelligenceTypeScores[intTypeId].questionMaxScore,
           questionMinScore: intelligenceTypeScores[intTypeId].questionMinScore,
-          questionCount: intelligenceTypeScores[intTypeId].questionsCount,
+          questionsCount: intelligenceTypeScores[intTypeId].questionsCount,
         }
-        intelligenceTypeScoresAverage[intTypeId].score =
+        const result = 
           intelligenceTypeScores[intTypeId].score /
-          intelligenceTypeScores[intTypeId].questionCount
+          intelligenceTypeScores[intTypeId].questionsCount
+
+        intelligenceTypeScoresAverage[intTypeId].score = Math.round(result * 100) / 100
       }
     })
 
@@ -229,7 +229,6 @@ export class TestResultsService {
         }
       }
     })
-
     const maxScore = maxIntellType.score
 
     return { maxIntellTypeId, maxScore }
