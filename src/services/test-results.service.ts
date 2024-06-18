@@ -121,6 +121,11 @@ export class TestResultsService {
       scores: intelligenceNamesWithScores,
       result: {
         maxIntellTypeName,
+        maxIntellTypeDescription,
+        maxIntellTypeCourses: maxIntellTypeCourses.map((course) => ({
+          name: course.name,
+          description: course.description,
+        })),
         maxScore,
       },
     };
