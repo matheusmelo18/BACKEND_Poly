@@ -28,7 +28,7 @@ POST {{baseUrl}}/login
 Content-Type: application/json
 
 {
-   "email": "user@example.com",
+   "email": "rebeca.santos@example.com",
    "password": "12345"
 }
 
@@ -50,6 +50,13 @@ Authorization: Bearer {{authtoken}}
 
 # @name adm_role_route_test
 POST {{baseUrl}}/adm-role-route
+Content-Type: application/json
+Authorization: Bearer {{authtoken}}
+
+###
+
+# @name get_email_route_test
+POST {{baseUrl}}/user/get-email
 Content-Type: application/json
 Authorization: Bearer {{authtoken}}
 
@@ -136,15 +143,15 @@ Authorization: Bearer {{authtoken}}
    },
    {
     "question_number": 2,
-    "question_value": 2
+    "question_value": 5
    },
    {
     "question_number": 3,
-    "question_value": 3
+    "question_value": 1
    },
    {
     "question_number": 4,
-    "question_value": 4
+    "question_value": 3
    },
    {
     "question_number": 5,
@@ -152,7 +159,7 @@ Authorization: Bearer {{authtoken}}
    },
    {
     "question_number": 6,
-    "question_value": 5
+    "question_value": 1
    },
    {
     "question_number": 7,
@@ -168,7 +175,7 @@ Authorization: Bearer {{authtoken}}
    },
    {
     "question_number": 10,
-    "question_value": 1
+    "question_value": 5
    },
    {
     "question_number": 11,
@@ -208,7 +215,7 @@ Authorization: Bearer {{authtoken}}
    },
    {
     "question_number": 20,
-    "question_value": 1
+    "question_value": 4
    },
    {
     "question_number": 21,
@@ -228,7 +235,7 @@ Authorization: Bearer {{authtoken}}
    },
    {
     "question_number": 25,
-    "question_value": 5
+    "question_value": 2
    },
    {
     "question_number": 26,
