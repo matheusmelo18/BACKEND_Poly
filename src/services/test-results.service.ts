@@ -166,11 +166,12 @@ export class TestResultsService {
           questionMinScore: intelligenceTypeScores[intTypeId].questionMinScore,
           questionsCount: intelligenceTypeScores[intTypeId].questionsCount,
         }
-        const result = 
+        const result =
           intelligenceTypeScores[intTypeId].score /
           intelligenceTypeScores[intTypeId].questionsCount
 
-        intelligenceTypeScoresAverage[intTypeId].score = Math.round(result * 100) / 100
+        intelligenceTypeScoresAverage[intTypeId].score =
+          Math.round(result * 100) / 100
       }
     })
 
@@ -208,16 +209,16 @@ export class TestResultsService {
           intelligenceTypeScores[intTypeId].questionsMaxScoreCount ===
           maxIntellType.questionsMaxScoreCount
         ) {
-          const intTypeVariance =
+          const intTypeAmplitude =
             intelligenceTypeScores[intTypeId].questionMaxScore -
             intelligenceTypeScores[intTypeId].questionMinScore
-          const maxIntellTypeVariance =
+          const maxIntellTypeAmplitude =
             maxIntellType.questionMaxScore - maxIntellType.questionMinScore
 
-          if (intTypeVariance > maxIntellTypeVariance) {
+          if (intTypeAmplitude > maxIntellTypeAmplitude) {
             maxIntellType = intelligenceTypeScores[intTypeId]
             maxIntellTypeId = intTypeId
-          } else if (intTypeVariance === maxIntellTypeVariance) {
+          } else if (intTypeAmplitude === maxIntellTypeAmplitude) {
             if (
               intelligenceTypeScores[intTypeId].questionCount >
               maxIntellType.questionCount
