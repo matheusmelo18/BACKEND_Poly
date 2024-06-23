@@ -209,16 +209,16 @@ export class TestResultsService {
           intelligenceTypeScores[intTypeId].questionsMaxScoreCount ===
           maxIntellType.questionsMaxScoreCount
         ) {
-          const intTypeVariance =
+          const intTypeAmplitude =
             intelligenceTypeScores[intTypeId].questionMaxScore -
             intelligenceTypeScores[intTypeId].questionMinScore
-          const maxIntellTypeVariance =
+          const maxIntellTypeAmplitude =
             maxIntellType.questionMaxScore - maxIntellType.questionMinScore
 
-          if (intTypeVariance > maxIntellTypeVariance) {
+          if (intTypeAmplitude > maxIntellTypeAmplitude) {
             maxIntellType = intelligenceTypeScores[intTypeId]
             maxIntellTypeId = intTypeId
-          } else if (intTypeVariance === maxIntellTypeVariance) {
+          } else if (intTypeAmplitude === maxIntellTypeAmplitude) {
             if (
               intelligenceTypeScores[intTypeId].questionCount >
               maxIntellType.questionCount
