@@ -30,8 +30,8 @@ const forgotPasswordBodySchema = z.object({
 type ForgotPasswordBodySchema = z.infer<typeof forgotPasswordBodySchema>
 
 const changePasswordBodySchema = z.object({
-  password: z.string(),
-  confirmPassword: z.string(),
+  password: z.string().min(8),
+  confirmPassword: z.string().min(8),
 })
 
 type ChangePasswordBodySchema = z.infer<typeof changePasswordBodySchema>
