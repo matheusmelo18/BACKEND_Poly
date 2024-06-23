@@ -87,6 +87,7 @@ export class AuthController {
   }
 
   @Put('/reset-password/:token')
+  @UsePipes(new ZodValidationPipe(changePasswordBodySchema))
   async resetPassword(
     @Body() body: ChangePasswordBodySchema,
     @Param('token') token: string,

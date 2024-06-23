@@ -18,7 +18,7 @@ export class MailService {
   }
 
   async sendPasswordResetEmail(to: string, token: string) {
-    const resetLink = `http://localhost:5173/changePassword?token=${token}`
+    const resetLink = `http://localhost:8080/changePassword?token=${token}`
 
     const mailOptions = {
       from: 'Backend',
