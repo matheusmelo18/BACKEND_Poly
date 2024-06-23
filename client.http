@@ -14,7 +14,7 @@ Content-Type: application/json
 {
    "name": "Rebeca Santos",
    "email": "rebeca.santos@example.com",
-   "password": "12345678",
+   "password": "12345",
    "birthdate": "2003-05-28",
    "role": "USER",
    "education": "GRADUACAO",
@@ -29,7 +29,7 @@ Content-Type: application/json
 
 {
    "email": "rebeca.santos@example.com",
-   "password": "12345678"
+   "password": "12345"
 }
 
 ###
