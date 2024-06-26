@@ -18,7 +18,7 @@ Content-Type: application/json
    "birthdate": "2003-05-28",
    "role": "USER",
    "education": "GRADUACAO",
-   "gender": "HOMEM"
+   "gender": "MULHER"
 }
 
 ###
@@ -30,6 +30,27 @@ Content-Type: application/json
 {
    "email": "user@example.com",
    "password": "12345"
+}
+
+###
+
+# @name forgot-password
+POST {{baseUrl}}/login/forgot-password
+Content-Type: application/json
+
+{
+   "email": "user@example.com"
+}
+
+###
+
+# @name reset-password
+PUT {{baseUrl}}/login/reset-password/{{authtoken}}
+Content-Type: application/json
+
+{
+  "password": "novasenha123",
+  "confirmPassword": "novasenha123"
 }
 
 ###
@@ -139,7 +160,7 @@ Authorization: Bearer {{authtoken}}
   "answer_values": [
    {
     "question_number": 1,
-    "question_value": 5
+    "question_value": 1
    },
    {
     "question_number": 2,
@@ -155,7 +176,7 @@ Authorization: Bearer {{authtoken}}
    },
    {
     "question_number": 5,
-    "question_value": 2
+    "question_value": 5
    },
    {
     "question_number": 6,
@@ -163,19 +184,19 @@ Authorization: Bearer {{authtoken}}
    },
    {
     "question_number": 7,
-    "question_value": 3
+    "question_value": 4
    },
    {
     "question_number": 8,
-    "question_value": 1
+    "question_value": 3
    },
    {
     "question_number": 9,
-    "question_value": 1
+    "question_value": 2
    },
    {
     "question_number": 10,
-    "question_value": 1
+    "question_value": 5
    },
    {
     "question_number": 11,
@@ -183,19 +204,19 @@ Authorization: Bearer {{authtoken}}
    },
    {
     "question_number": 12,
-    "question_value": 3
+    "question_value": 2
    },
    {
     "question_number": 13,
-    "question_value": 4
+    "question_value": 3
    },
    {
     "question_number": 14,
-    "question_value": 1
+    "question_value": 4
    },
    {
     "question_number": 15,
-    "question_value": 1
+    "question_value": 5
    },
    {
     "question_number": 16,
@@ -203,15 +224,15 @@ Authorization: Bearer {{authtoken}}
    },
    {
     "question_number": 17,
-    "question_value": 3
+    "question_value": 4
    },
    {
     "question_number": 18,
-    "question_value": 5
+    "question_value": 3
    },
    {
     "question_number": 19,
-    "question_value": 5
+    "question_value": 2
    },
    {
     "question_number": 20,
@@ -219,11 +240,11 @@ Authorization: Bearer {{authtoken}}
    },
    {
     "question_number": 21,
-    "question_value": 2
+    "question_value": 1
    },
    {
     "question_number": 22,
-    "question_value": 3
+    "question_value": 2
    },
    {
     "question_number": 23,
@@ -231,7 +252,7 @@ Authorization: Bearer {{authtoken}}
    },
    {
     "question_number": 24,
-    "question_value": 2
+    "question_value": 4
    },
    {
     "question_number": 25,
@@ -239,19 +260,19 @@ Authorization: Bearer {{authtoken}}
    },
    {
     "question_number": 26,
-    "question_value": 2
+    "question_value": 5
    },
    {
     "question_number": 27,
-    "question_value": 2
+    "question_value": 4
    },
    {
     "question_number": 28,
-    "question_value": 1
+    "question_value": 3
    },
    {
     "question_number": 29,
-    "question_value": 5
+    "question_value": 2
    },
    {
     "question_number": 30,
@@ -259,7 +280,7 @@ Authorization: Bearer {{authtoken}}
    },
    {
     "question_number": 31,
-    "question_value": 5
+    "question_value": 2
    },
    {
     "question_number": 32,
