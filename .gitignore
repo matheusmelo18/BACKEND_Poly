@@ -40,3 +40,6 @@ lerna-debug.log*
 
 # Environment file
 .env
+
+# Package version
+package-lock.json

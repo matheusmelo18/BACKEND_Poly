@@ -1,6 +1,12 @@
+import { TokenPayload } from '@/auth/jwt.strategy'
 import { CreateAccountDtoSchema } from '@/dtos/create-account.dto'
 import { PrismaService } from '@/persistence/prisma/prisma.service'
-import { ConflictException, Injectable } from '@nestjs/common'
+import {
+  ConflictException,
+  HttpException,
+  HttpStatus,
+  Injectable,
+} from '@nestjs/common'
 import { hash } from 'bcryptjs'
 
 @Injectable()
@@ -39,5 +45,19 @@ export class AccountsService {
     })
     const returnBody = { name, email, birthdate, role, education, gender }
     return returnBody
+  }
+
+  async getUserEmail(user: TokenPayload) {
+    const existingUser = await this.prisma.user.findUnique({
+      where: {
+        id: user.sub,
+      },
+    })
+
+    if (!existingUser) {
+      throw new HttpException('Usuário não encontrado', HttpStatus.BAD_REQUEST)
+    }
+
+    return existingUser.email
   }
 }

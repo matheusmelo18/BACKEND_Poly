@@ -34,6 +34,27 @@ Content-Type: application/json
 
 ###
 
+# @name forgot-password
+POST {{baseUrl}}/login/forgot-password
+Content-Type: application/json
+
+{
+   "email": "user@example.com"
+}
+
+###
+
+# @name reset-password
+PUT {{baseUrl}}/login/reset-password/{{authtoken}}
+Content-Type: application/json
+
+{
+  "password": "novasenha123",
+  "confirmPassword": "novasenha123"
+}
+
+###
+
 # @name token_route_test
 POST {{baseUrl}}/token-route
 Content-Type: application/json

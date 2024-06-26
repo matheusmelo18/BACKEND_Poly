@@ -13,6 +13,7 @@ import { AppService } from '@/services/app.service'
 
 import { EmailController } from '@/controllers/email.controller'
 import { EmailService } from '@/services/email.service'
+import { MailService } from '@/services/mail.service'
 import { AccountsModule } from './accounts.module'
 import { AuthModule } from './auth.module'
 import { CoursesModule } from './courses.module'
@@ -41,6 +42,6 @@ import { TestResultsModule } from './test-results.module'
     UserRoleRoute,
     AdmRoleRoute,
   ],
-  providers: [AppService, PrismaService, EmailService],
+  providers: [AppService, PrismaService, MailService, EmailService],
 })
 export class AppModule {}
