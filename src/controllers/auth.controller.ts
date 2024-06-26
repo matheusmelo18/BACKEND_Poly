@@ -82,7 +82,7 @@ export class AuthController {
       throw new UnauthorizedException('Credenciais inválidas!')
     }
 
-    const token = this.jwtService.sign({ sub: user.id }, { expiresIn: 1 })
+    const token = this.jwtService.sign({ sub: user.id }, { expiresIn: '1h' })
     await this.mailService.sendPasswordResetEmail(email, token)
   }
 
