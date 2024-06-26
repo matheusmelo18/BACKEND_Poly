@@ -6,14 +6,14 @@ import { EmailService } from '@/services/email.service'
 import { Controller, Post, UseGuards } from '@nestjs/common'
 import { AuthGuard } from '@nestjs/passport'
 
-@Controller('/user/get-email')
+@Controller('/get-email')
 export class EmailController {
   constructor(private readonly emailService: EmailService) {}
 
   @Roles('USER')
   @UseGuards(AuthGuard('jwt'), RoleGuard)
   @Post()
-  async handle(@CurrentUser() user: TokenPayload) { 
+  async handle(@CurrentUser() user: TokenPayload) {
     return this.emailService.getEmail(user)
   }
 }
