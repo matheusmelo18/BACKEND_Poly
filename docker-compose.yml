@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 
 services:
   postgres:
@@ -33,7 +33,7 @@ services:
       DB_NAME: polymathech
     networks:
       - shared-network
-      
+
 volumes:
   shared-volumes:
 networks:
