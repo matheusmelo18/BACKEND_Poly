@@ -1,17 +1,16 @@
-#!/bin/sh
+  #!/bin/sh
 
-# Wait for the database to be ready
-until pg_isready -h $DB_HOST -p $DB_PORT -U $DB_USER; do
-  echo "Waiting for database..."
-  sleep 2
+echo "Aguardando o banco de dados iniciar..."
+until nc -z -v -w30 $DB_HOST $DB_PORT; do
+  echo "Esperando o banco..."
+  sleep 5
 done
 
-# npx prisma generate
-echo ">>> Migrating Database <<<"
-npx prisma migrate dev --name init
+echo "Banco disponível! Aplicando migrations..."
+npx prisma migrate deploy
 
-echo ">>> Inserting Seed <<<"
-npx prisma migrate reset --force
+echo "Gerando Prisma Client..."
+npx prisma generate
 
-# Run the main container command
+echo "Iniciando aplicação NestJS..."
 exec "$@"
