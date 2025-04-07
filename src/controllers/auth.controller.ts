@@ -70,7 +70,10 @@ export class AuthController {
   }
 
   @Post('/forgot-password')
-  async forgotPassword(@Body(new ZodValidationPipe(forgotPasswordBodySchema)) body: ForgotPasswordBodySchema) {
+  async forgotPassword(
+    @Body(new ZodValidationPipe(forgotPasswordBodySchema))
+    body: ForgotPasswordBodySchema,
+  ) {
     const { email } = body
 
     const user = await this.prisma.user.findUnique({
@@ -87,7 +90,8 @@ export class AuthController {
 
   @Put('/reset-password/:token')
   async resetPassword(
-    @Body(new ZodValidationPipe(changePasswordBodySchema)) body: ChangePasswordBodySchema,
+    @Body(new ZodValidationPipe(changePasswordBodySchema))
+    body: ChangePasswordBodySchema,
     @Param('token') token: string,
   ) {
     const userIdFromToken = this.jwtService.decode(token)

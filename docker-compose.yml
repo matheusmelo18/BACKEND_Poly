@@ -42,6 +42,7 @@ services:
       DB_NAME: polymathech
     networks:
       - shared-network
+    command: sh -c "sleep 2 && /usr/local/bin/entrypoint.sh npm run start:prod"
 
 volumes:
   shared-volumes:

@@ -6,11 +6,11 @@ until nc -z -v -w30 $DB_HOST $DB_PORT; do
   sleep 5
 done
 
+npx prisma generate
+
 echo "Banco disponível! Aplicando migrations..."
 npx prisma migrate deploy
 
-echo "Gerando Prisma Client..."
-npx prisma generate
 
 echo "Iniciando aplicação NestJS..."
 exec "$@"
