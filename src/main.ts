@@ -6,16 +6,11 @@ import { AppModule } from './modules/app.module'
 async function bootstrap() {
   const app = await NestFactory.create(AppModule)
 
-  // Configure CORS properly
+  // Enable CORS
   app.enableCors({
-    origin: '*', // Multiple origins for development
+    origin: true, // Allow all origins
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
-    allowedHeaders:
-      'Content-Type, Authorization, Accept, Origin, X-Requested-With, Access-Control-Request-Method, Access-Control-Request-Headers',
-    exposedHeaders: 'Content-Range,X-Content-Range',
     credentials: true,
-    preflightContinue: false,
-    optionsSuccessStatus: 204,
   })
 
   // Restore configService to read environment variables

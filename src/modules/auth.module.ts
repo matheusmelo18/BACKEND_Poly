@@ -13,12 +13,10 @@ import { PassportModule } from '@nestjs/passport'
       global: true,
       useFactory(config: ConfigService<Env, true>) {
         const privateKey = config.get('JWT_PRIVATE_KEY', { infer: true })
-        const publicKey = config.get('JWT_PUBLIC_KEY', { infer: true })
 
         return {
-          signOptions: { algorithm: 'RS256', expiresIn: '8h' },
-          privateKey: Buffer.from(privateKey, 'base64'),
-          publicKey: Buffer.from(publicKey, 'base64'),
+          secret: privateKey,
+          signOptions: { algorithm: 'HS256', expiresIn: '8h' },
         }
       },
     }),
