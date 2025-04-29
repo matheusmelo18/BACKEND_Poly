@@ -74,18 +74,30 @@ export class AuthController {
     @Body(new ZodValidationPipe(forgotPasswordBodySchema))
     body: ForgotPasswordBodySchema,
   ) {
-    const { email } = body
+    try {
+      const { email } = body
 
-    const user = await this.prisma.user.findUnique({
-      where: { email },
-    })
+      const user = await this.prisma.user.findUnique({
+        where: { email },
+      })
 
-    if (!user) {
-      throw new UnauthorizedException('Credenciais inválidas!')
+      if (!user) {
+        throw new UnauthorizedException('Credenciais inválidas!')
+      }
+
+      const token = this.jwtService.sign({ sub: user.id }, { expiresIn: '1h' })
+      await this.mailService.sendPasswordResetEmail(email, token)
+
+      return { message: 'Email de recuperação de senha enviado com sucesso' }
+    } catch (error) {
+      if (error instanceof UnauthorizedException) {
+        throw error
+      }
+      throw new HttpException(
+        'Erro ao enviar email de recuperação de senha',
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      )
     }
-
-    const token = this.jwtService.sign({ sub: user.id }, { expiresIn: '1h' })
-    await this.mailService.sendPasswordResetEmail(email, token)
   }
 
   @Put('/reset-password/:token')

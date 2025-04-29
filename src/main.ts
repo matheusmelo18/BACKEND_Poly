@@ -6,9 +6,12 @@ import { AppModule } from './modules/app.module'
 async function bootstrap() {
   const app = await NestFactory.create(AppModule)
 
-  // Enable CORS
   app.enableCors({
-    origin: true, // Allow all origins
+    origin: [
+      'http://localhost:3000',
+      'http://localhost:8080',
+      'https://www.polymathech.io',
+    ],
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
     credentials: true,
   })
