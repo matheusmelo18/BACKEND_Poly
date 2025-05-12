@@ -23,14 +23,14 @@ export class MailService {
     this.transporter = nodemailer.createTransport({
       host: 'smtp.gmail.com',
       port: 587,
-      secure: false, // true para 465, false para outras portas
+      secure: false, 
       service: 'gmail',
       auth: {
         user,
-        pass, // Certifique-se de que é uma senha de aplicativo
+        pass,
       },
       tls: {
-        rejectUnauthorized: false, // Ajuda em ambientes de desenvolvimento
+        rejectUnauthorized: false, 
       },
     })
 
@@ -59,7 +59,7 @@ export class MailService {
       from,
       to,
       subject: 'Password Reset',
-      html: `<p>Você requisitou uma mudança de senha.</p><a href="${resetLink}">Clique aqui para redefinir a senha</a>`,
+      html: `<h1>Redefinição de Senha</h1><p>Você requisitou uma mudança de senha.</p><a href="${resetLink}">Clique aqui para redefinir a senha</a>`,
     }
 
     try {
