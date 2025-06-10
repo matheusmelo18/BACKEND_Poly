@@ -1,0 +1,29 @@
+api:
+  dashboard: true
+  insecure: true
+
+entryPoints:
+  web:
+    address: ":80"
+  websecure:
+    address: ":443"
+
+providers:
+  docker:
+    exposedByDefault: false
+  file:
+    directory: "/etc/traefik/dynamic"
+    watch: true
+
+log:
+  level: "DEBUG"
+
+# Como vamos trabalhar com IP diretamente, não precisamos do certificado Let's Encrypt por enquanto
+# Você pode descomentar isso depois quando tiver um domínio configurado corretamente
+# certificatesResolvers:
+#   letsencrypt:
+#     acme:
+#       email: "polymathech38@gmail.com"
+#       storage: "/etc/traefik/acme/acme.json"
+#       httpChallenge:
+#         entryPoint: web

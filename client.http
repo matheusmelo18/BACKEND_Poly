@@ -1,4 +1,4 @@
-@baseUrl = http://localhost:3333
+@baseUrl = http://localhost:3000
 @authtoken = {{user_authentication.response.body.access_token}}
 
 # @name app_health_check
@@ -8,13 +8,13 @@ Content-Type: application/json
 ###
 
 # @name create_account
-POST {{baseUrl}}/accounts
+POST {{baseUrl}}/accounts/create
 Content-Type: application/json
 
 {
    "name": "Rebeca Santos",
    "email": "rebeca.santos@example.com",
-   "password": "12345",
+   "password": "12345678",
    "birthdate": "2003-05-28",
    "role": "USER",
    "education": "GRADUACAO",
@@ -120,7 +120,7 @@ Content-Type: application/json
 ###
 
 # @name create_course_with_intelligence_type
-POST {{baseUrl}}/courses
+uPOST {{baseUrl}}/courses
 Content-Type: application/json
 
 {

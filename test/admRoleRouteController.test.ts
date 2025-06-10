@@ -27,8 +27,6 @@ describe('AdmRoleRoute Controller', () => {
 
     controller = module.get<AdmRoleRoute>(AdmRoleRoute)
 
-    // Simulate guard behavior
-    // when(authGuardMock.canActivate(anything())).thenReturn(true)
     when(roleGuardMock.canActivate(anything())).thenCall(
       (context: ExecutionContext) => {
         const req = context.switchToHttp().getRequest()
@@ -38,7 +36,6 @@ describe('AdmRoleRoute Controller', () => {
   })
 
   it('should return "ok" if user is an admin', async () => {
-    // Mock the user object to include 'sub' which is expected by the JWT strategy
     const req = { user: { sub: '12345', role: 'ADMIN' } }
     const mockContext = {
       switchToHttp: () => ({
@@ -46,7 +43,6 @@ describe('AdmRoleRoute Controller', () => {
       }),
     } as unknown as ExecutionContext
 
-    // Call the controller handle method with the mocked user object
     expect(await controller.handle(req.user)).toBe('ok')
   })
 

@@ -6,15 +6,17 @@ import {
   CreateAccountDtoSchema,
 } from '@/dtos/create-account.dto'
 import { AccountsService } from '@/services/accounts.service'
-import { Body, Controller, Get, Post, UsePipes } from '@nestjs/common'
+import { Body, Controller, Get, Post } from '@nestjs/common'
 
 @Controller('/accounts')
 export class AccountsController {
   constructor(private readonly accountsService: AccountsService) {}
 
-  @Post()
-  @UsePipes(new ZodValidationPipe(CreateAccountDto))
-  async handle(@Body() createAccountDto: CreateAccountDtoSchema) {
+  @Post('/create')
+  async handle(
+    @Body(new ZodValidationPipe(CreateAccountDto))
+    createAccountDto: CreateAccountDtoSchema,
+  ) {
     return this.accountsService.create(createAccountDto)
   }
 
