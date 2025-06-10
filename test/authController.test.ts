@@ -9,11 +9,12 @@ describe('AuthController', () => {
   let authController: AuthController
   let prismaService: PrismaService
   let jwtService: JwtService
+  let mockUser: any
 
   beforeEach(() => {
     prismaService = new PrismaService()
     jwtService = new JwtService({ secret: 'test-secret' })
-    authController = new AuthController(prismaService, jwtService)
+    authController = new AuthController(prismaService, jwtService, mockUser)
   })
 
   it('should return access token and user role for valid credentials', async () => {

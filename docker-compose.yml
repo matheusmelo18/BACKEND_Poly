@@ -1,49 +1,55 @@
 services:
   postgres:
-    container_name: polymathech-pg
+    container_name: po  lymathech-pg
     image: postgres:latest
-    ports:
-      - 5433:5432
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: polymathech
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "postgres"
+      POSTGRES_DB: "polymathech"
       PGDATA: /data/postgres
+    volumes:
+      - postgres-data:/data/postgres
     networks:
       - shared-network
-    volumes:
-      - shared-volumes:/data/postgres
+    ports:
+      - "5433:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 5s
+      interval: 10s
       timeout: 5s
       retries: 5
 
   nestjs:
     container_name: polymathech-nestjs
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: matheusmelo18/backend_poly-nestjs:latest
     depends_on:
       postgres:
         condition: service_healthy
+      traefik:
+        condition: service_started
+    # Carregar variáveis do arquivo .env
     env_file:
       - .env
+    # Sobrescrever apenas DATABASE_URL para apontar para o serviço postgres no Docker
     environment:
-      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/polymathech
-      DB_HOST: postgres
-      DB_PORT: 5432
-      DB_USER: postgres
-      DB_PASSWORD: postgres
-      DB_NAME: polymathech
-    networks:
-      - shared-network
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/polymathech
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - NODE_ENV=production
+      - RUN_SEED=false
     ports:
       - "3000:3000"
-    command: sh -c "sleep 2 && /usr/local/bin/entrypoint.sh npm run start:prod"
+    networks:
+      - shared-network
+    volumes:
+      - ./entrypoint.sh:/usr/local/bin/entrypoint.sh
+    entrypoint: ["/bin/bash", "-c"]
+    command: >
+      "chmod +x /usr/local/bin/entrypoint.sh &&
+       /usr/local/bin/entrypoint.sh npm run start:prod"
 
 volumes:
-  shared-volumes:
+  postgres-data:
 
 networks:
   shared-network:
