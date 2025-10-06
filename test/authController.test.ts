@@ -1,20 +1,21 @@
 import { AuthController } from '@/controllers/auth.controller'
 import { PrismaService } from '@/persistence/prisma/prisma.service'
+import { MailService } from '@/services/mail.service'
 import { UnauthorizedException } from '@nestjs/common'
 import { JwtService } from '@nestjs/jwt'
 import { hash } from 'bcryptjs'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-
 describe('AuthController', () => {
   let authController: AuthController
   let prismaService: PrismaService
   let jwtService: JwtService
-  let mockUser: any
+  let mailService: MailService
 
   beforeEach(() => {
     prismaService = new PrismaService()
     jwtService = new JwtService({ secret: 'test-secret' })
-    authController = new AuthController(prismaService, jwtService, mockUser)
+    mailService = { sendMail: vi.fn() } as unknown as MailService
+    authController = new AuthController(prismaService, jwtService, mailService)
   })
 
   it('should return access token and user role for valid credentials', async () => {
